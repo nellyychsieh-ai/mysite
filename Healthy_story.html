@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>個人檢查報告分析紀錄系統</title>
+  <!-- Chart.js for trend visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Tesseract.js for client-side OCR (Traditional Chinese + English) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- SheetJS for Excel (.xlsx) export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #ccfbf1;
+      --primary-text: #115e59;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+      --low: #2563eb;
+      --low-soft: #dbeafe;
+      --low-border: #93c5fd;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #5eead4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --low: #60a5fa;
+      --low-soft: rgba(59, 130, 246, 0.18);
+      --low-border: rgba(96, 165, 250, 0.4);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.18);
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      min-height: 30px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 18px 48px;
+    }
+
+    /* Quick Look / iOS Warning Banner */
+    .env-banner {
+      display: none;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    /* Summary KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      padding: 10px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+      min-height: 40px;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Card Box */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .input, .select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      min-height: 36px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      user-select: none;
+      min-height: 36px;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Main Matrix Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 70vh;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.records-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: max-content;
+      min-width: 100%;
+      font-size: 13px;
+    }
+
+    .records-table th, .records-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .records-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    /* Sticky Left Columns */
+    .records-table th.col-item, .records-table td.col-item {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      background: var(--surface);
+      min-width: 150px;
+      max-width: 185px;
+      text-align: left;
+      font-weight: 700;
+      border-right: 2px solid var(--border-strong);
+    }
+
+    .records-table thead th.col-item {
+      z-index: 30;
+      background: var(--surface-alt);
+    }
+
+    .records-table th.col-ref, .records-table td.col-ref {
+      min-width: 145px;
+      max-width: 210px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      white-space: pre-line;
+    }
+
+    .records-table th.col-desc, .records-table td.col-desc {
+      min-width: 220px;
+      max-width: 300px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+
+    .records-table tbody tr:hover td {
+      background-color: rgba(13, 148, 136, 0.05);
+    }
+
+    .records-table tbody tr:hover td.col-item {
+      background-color: var(--surface-alt);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .date-th-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .date-label-btn {
+      background: transparent;
+      border: 1px dashed transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .date-label-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .cell-val {
+      text-align: center;
+      min-width: 86px;
+      cursor: pointer;
+      transition: background 0.12s;
+      position: relative;
+    }
+
+    .cell-val:hover {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .cell-high {
+      background: var(--danger-soft) !important;
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .cell-low {
+      background: var(--low-soft) !important;
+      color: var(--low);
+      font-weight: 700;
+    }
+
+    .cell-flag {
+      font-size: 10px;
+      margin-left: 2px;
+      font-weight: 800;
+    }
+
+    .cell-empty {
+      color: var(--text-light);
+      opacity: 0.45;
+    }
+
+    /* OCR Upload Zone */
+    .ocr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .ocr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dropzone {
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: var(--primary-soft);
+    }
+
+    .dropzone-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .preview-img-wrap {
+      margin-top: 12px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      max-height: 360px;
+      display: none;
+      background: #000;
+      text-align: center;
+    }
+
+    .preview-img-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+      transition: width 0.2s;
+    }
+
+    .ocr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ocr-table th, .ocr-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .ocr-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .badge-match {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .badge-new {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Knowledge Base Cards */
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .kb-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kb-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .kb-ref {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary-text);
+      font-weight: 600;
+      white-space: pre-line;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .form-group .input, .form-group .select, .form-group textarea {
+      width: 100%;
+    }
+
+    textarea.input {
+      min-height: 76px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 360px;
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; }
+      .container { padding: 12px 10px 40px; }
+      .brand h1 { font-size: 15px; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .records-table th.col-item, .records-table td.col-item {
+        min-width: 118px;
+        max-width: 135px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Cross-Device Sync Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div>
+          <h1>個人檢查報告分析紀錄</h1>
+          <div class="brand-sub">
+            <span>匿名健康追蹤儀表板</span>
+            <span class="save-badge" id="saveStatus">● 已即時儲存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="switchTab('ocrTab')">📷 上傳報告圖片辨識</button>
+        <button class="btn" onclick="openAddDateModal()">📅 新增檢驗日期</button>
+        <button class="btn" onclick="openAddItemModal()">➕ 新增檢驗項目</button>
+        <button class="btn btn-accent" onclick="exportExcel()">📊 匯出 Excel</button>
+        <button class="btn" onclick="exportStandaloneHTML()" title="將最新紀錄打包成獨立 HTML 檔，可直接上傳至 GitHub Pages">💾 下載最新網頁檔</button>
+        <button class="btn" onclick="openSyncModal()">🔄 備份/跨裝置還原</button>
+        <button class="btn" onclick="toggleDarkMode()" title="切換深色/淺色主題">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Environment Check Banner (e.g. if opened in local file:// sandbox) -->
+    <div class="env-banner" id="envBanner">
+      ⚠️ <strong>跨裝置操作提醒：</strong>您目前正以本機檔案模式開啟。若在 <strong>iPhone</strong> 上使用，請勿直接點擊「檔案 App」預覽（iOS 預覽模式會鎖定按鈕點擊）；請將此網頁上傳至您的 <strong>GitHub Pages</strong> 網址後以 <strong>Safari</strong> 開啟並「加入主畫面」，即可流暢點擊、OCR 辨識與即時保存！
+    </div>
+
+    <!-- Summary Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">累計檢驗報告次數</span>
+        <span class="kpi-value" id="kpiTotalDates">0 次</span>
+        <span class="kpi-meta" id="kpiDateRange">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">最近一次檢驗日期</span>
+        <span class="kpi-value" id="kpiLatestDate">-</span>
+        <span class="kpi-meta" id="kpiLatestCount">已登錄 0 項數據</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">最近一次異常/偏離項目</span>
+        <span class="kpi-value" id="kpiAbnormalCount" style="color: var(--danger);">0 項</span>
+        <span class="kpi-meta" id="kpiAbnormalList">無異常標記</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">追蹤檢驗項目總數</span>
+        <span class="kpi-value" id="kpiTotalItems">0 項</span>
+        <span class="kpi-meta">支援標準值比對與新增項目</span>
+      </div>
+    </section>
+
+    <!-- Main Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="recordsTab" onclick="switchTab('recordsTab')">📋 歷次檢驗紀錄與標準值</button>
+      <button class="tab-btn" data-tab="ocrTab" onclick="switchTab('ocrTab')">📷 圖片上傳文字辨識 (OCR)</button>
+      <button class="tab-btn" data-tab="trendsTab" onclick="switchTab('trendsTab')">📈 單項數值趨勢分析</button>
+      <button class="tab-btn" data-tab="guideTab" onclick="switchTab('guideTab')">📖 標準值與臨床補充說明</button>
+    </nav>
+
+    <!-- TAB 1: RECORDS MATRIX -->
+    <section id="recordsTab" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">歷次檢查報告總表 <span style="font-size:12px;font-weight:400;color:var(--text-light);">（點擊任意數值、日期或標準值皆可直接編輯並自動儲存）</span></h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;padding:3px 8px;border-radius:6px;background:var(--danger-soft);color:var(--danger);font-weight:600;">↑ 偏高於標準值</span>
+            <span style="font-size:12px;padding:3px 8px;border-radius:6px;background:var(--low-soft);color:var(--low);font-weight:600;">↓ 偏低於標準值</span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" class="input" placeholder="🔍 搜尋項目名稱或說明（如 HB、ALT、血糖...）" style="min-width:240px;" oninput="renderTable()" />
+          <select id="categoryFilter" class="select" onchange="renderTable()">
+            <option value="ALL">全部檢驗類別</option>
+          </select>
+          <select id="refGenderSelect" class="select" onchange="onGenderChange()">
+            <option value="F">參考值判讀：女性標準優先</option>
+            <option value="M">參考值判讀：男性標準優先</option>
+          </select>
+          <label class="toggle-pill">
+            <input type="checkbox" id="onlyAbnormalChk" onchange="renderTable()" />
+            <span>僅顯示含異常紀錄項目</span>
+          </label>
+          <label class="toggle-pill">
+            <input type="checkbox" id="hideEmptyRowsChk" onchange="renderTable()" />
+            <span>隱藏無歷史數據項目</span>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="records-table" id="recordsTable">
+            <thead id="recordsThead"></thead>
+            <tbody id="recordsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IMAGE UPLOAD & OCR -->
+    <section id="ocrTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📷 上傳檢查報告圖片 → 自動文字辨識與項目匯入</h2>
+          <span style="font-size:12px;color:var(--text-light);">純本機瀏覽器端 OCR 辨識，醫療影像不上傳雲端，隱私 100% 安全</span>
+        </div>
+
+        <div class="ocr-grid">
+          <!-- Left: Upload & OCR Raw Text -->
+          <div>
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('ocrFileInput').click()">
+              <div class="dropzone-icon">📄🖼️</div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;">點擊選擇報告圖片、拍照，或拖曳至此</div>
+              <div style="font-size:12.5px;color:var(--text-muted);">支援 JPG / PNG / WebP 截圖（亦可直接按 Ctrl+V / Cmd+V 貼上報告截圖）</div>
+              <input type="file" id="ocrFileInput" accept="image/*" style="display:none;" onchange="handleImageFile(this.files[0])" />
+            </div>
+
+            <div class="progress-bar-wrap" id="ocrProgressWrap">
+              <div class="progress-bar-fill" id="ocrProgressFill"></div>
+            </div>
+            <div id="ocrStatusText" style="font-size:12.5px;color:var(--primary);font-weight:600;margin-top:6px;"></div>
+
+            <div class="preview-img-wrap" id="previewImgWrap">
+              <img id="previewImg" alt="報告預覽" />
+            </div>
+
+            <div class="form-group" style="margin-top:12px;">
+              <label>OCR 原始辨識文字（可手動貼上報告文字後點「重新解析文字」）：</label>
+              <textarea id="ocrRawText" class="input" style="min-height:130px;font-family:monospace;font-size:12px;" placeholder="上傳圖片後將自動顯示辨識出的文字；您也可以直接從醫院 App 或 PDF 複製文字貼在此處解析..."></textarea>
+              <div style="margin-top:6px;display:flex;gap:8px;">
+                <button class="btn btn-sm" onclick="parseOcrTextToRows()">🔄 重新解析上方文字</button>
+                <button class="btn btn-sm" onclick="addManualOcrRow()">➕ 手動新增一列項目</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Parsed Results & Import to Master Table -->
+          <div>
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;">
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+                <div class="form-group" style="margin-bottom:0;flex:1;min-width:170px;">
+                  <label>📅 此次檢驗報告日期（可手動編輯）</label>
+                  <input type="date" id="ocrReportDate" class="input" />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" onclick="commitOcrResults()">✅ 確認匯入並新增至項目表</button>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+                💡 若辨識出項目表內<strong>尚未有</strong>的新檢驗項目，系統會自動建立新項目列並寫入標準值當作永久參考！
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-sm);">
+              <table class="ocr-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;"><input type="checkbox" id="ocrCheckAll" checked onchange="toggleAllOcrRows(this.checked)" /></th>
+                    <th>辨識項目代碼/名稱</th>
+                    <th>檢驗數值</th>
+                    <th>狀態 / 對應項目</th>
+                    <th>標準參考值（新項目可填）</th>
+                    <th style="width:44px;">刪</th>
+                  </tr>
+                </thead>
+                <tbody id="ocrParsedTbody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;color:var(--text-light);padding:28px;">
+                      尚未上傳圖片或解析文字。請在左側上傳報告截圖，或點擊「手動新增一列項目」。
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRENDS CHART -->
+    <section id="trendsTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📈 單項檢驗數值歷史趨勢圖</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="trendItemSelect" class="select" style="min-width:220px;" onchange="renderTrendChart()"></select>
+          </div>
+        </div>
+
+        <div id="trendItemInfo" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-weight:700;font-size:15px;" id="trendTitle">-</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;" id="trendDesc">-</div>
+          </div>
+          <div class="kb-ref" id="trendRef">標準參考值：-</div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="trendChartCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CLINICAL GUIDE & REFERENCE VALUES -->
+    <section id="guideTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📖 檢驗項目標準值與臨床意義補充說明</h2>
+          <input type="text" id="guideSearchInput" class="input" placeholder="🔍 搜尋項目或臨床意義..." style="min-width:230px;" oninput="renderGuideTab()" />
+        </div>
+
+        <h3 style="font-size:15px;margin:0 0 10px;color:var(--primary-text);">一、項目表內建標準值與臨床解釋總覽（點擊卡片可編輯標準值或說明）</h3>
+        <div class="kb-grid" id="itemGuideGrid" style="margin-bottom:24px;"></div>
+
+        <h3 style="font-size:15px;margin:0 0 10px;color:var(--primary-text);">二、血液常規檢查異常可能原因詳解（參考醫學教育指引）</h3>
+        <div class="kb-grid" id="eduNotesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Cell / Item Modal -->
+  <div class="modal-backdrop" id="editModalBackdrop">
+    <div class="modal">
+      <h3 id="editModalTitle">編輯檢驗數值</h3>
+      <div id="editModalBody"></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('editModalBackdrop')">取消</button>
+        <button class="btn btn-primary" id="editModalSaveBtn">儲存變更</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Date Modal -->
+  <div class="modal-backdrop" id="addDateModalBackdrop">
+    <div class="modal">
+      <h3>📅 新增單次檢驗日期</h3>
+      <div class="form-group">
+        <label>選擇檢驗日期</label>
+        <input type="date" id="newDateInput" class="input" />
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);">新增後系統會依日期由新到舊自動排列，您可直接點擊該日期欄位輸入各項數值，或前往「圖片上傳文字辨識」批次匯入。</p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('addDateModalBackdrop')">取消</button>
+        <button class="btn btn-primary" onclick="confirmAddDate()">新增日期</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Item Modal -->
+  <div class="modal-backdrop" id="addItemModalBackdrop">
+    <div class="modal">
+      <h3>➕ 新增檢驗項目至參考表</h3>
+      <div class="form-group">
+        <label>檢驗項目代碼 / 名稱 *</label>
+        <input type="text" id="newItemName" class="input" placeholder="例如：HbA1c、HDL-C、Ferritin、Vit D" />
+      </div>
+      <div class="form-group">
+        <label>所屬分類</label>
+        <select id="newItemCat" class="select">
+          <option value="血液常規 (CBC)">血液常規 (CBC)</option>
+          <option value="白血球分類 (DC)">白血球分類 (DC)</option>
+          <option value="腎功能與電解質">腎功能與電解質</option>
+          <option value="肝功能與發炎指標">肝功能與發炎指標</option>
+          <option value="血糖與血脂代謝">血糖與血脂代謝</option>
+          <option value="凝血功能">凝血功能</option>
+          <option value="病毒與免疫檢查">病毒與免疫檢查</option>
+          <option value="甲狀腺功能">甲狀腺功能</option>
+          <option value="尿液檢查">尿液檢查</option>
+          <option value="細菌培養/感染">細菌培養/感染</option>
+          <option value="其他檢驗">其他檢驗</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>標準參考值（支援區間如 70~100、男/女分列、或 &lt;130）</label>
+        <textarea id="newItemRef" class="input" placeholder="例如：女：11.0~15.2 或 <130"></textarea>
+      </div>
+      <div class="form-group">
+        <label>臨床意義 / 補充說明</label>
+        <textarea id="newItemDesc" class="input" placeholder="輸入此項目的臨床判讀意義..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('addItemModalBackdrop')">取消</button>
+        <button class="btn btn-primary" onclick="confirmAddItem()">新增項目</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync / Backup Modal -->
+  <div class="modal-backdrop" id="syncModalBackdrop">
+    <div class="modal">
+      <h3>🔄 跨裝置同步與備份管理</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        資料目前即時保存在此瀏覽器中。若要在 <strong>Windows 11、iMac 與 iPhone</strong> 之間同步最新紀錄，可使用下列任一方式：
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
+        <button class="btn btn-primary" onclick="exportStandaloneHTML()">💾 1. 下載「含最新資料的獨立 HTML 檔」（推薦上傳 GitHub Pages）</button>
+        <button class="btn" onclick="exportJSON()">📤 2. 匯出 JSON 備份檔（可透過 LINE / iCloud 傳至另一台裝置）</button>
+        <button class="btn" onclick="document.getElementById('importJsonInput').click()">📥 3. 匯入 JSON 備份檔還原紀錄</button>
+        <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(this.files[0])" />
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+        <button class="btn btn-danger" onclick="resetToFactoryData()">⚠️ 重設為原始匯入 Excel 初始資料</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('syncModalBackdrop')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// 1. INITIAL EMBEDDED DATA (Anonymized from 血清檢驗.xlsx)
+// ============================================================
+const INITIAL_DATA = {"dates": ["2026-08-28", "2026-08-27", "2026-08-11", "2026-06-18", "2026-03-25", "2026-03-05", "2026-02-12", "2025-12-17", "2025-09-25", "2025-08-28", "2025-07-25", "2025-03-13", "2025-02-20", "2025-02-10", "2024-11-10", "2024-08-19", "2024-07-25", "2024-07-04", "2024-05-27", "2024-02-29", "2024-01-25", "2024-01-04", "2023-12-01", "2023-09-04", "2023-08-10", "2023-07-20", "2023-06-12", "2023-03-06", "2023-02-09", "2023-01-16", "2022-11-21", "2022-08-29", "2022-07-28", "2022-07-07", "2022-06-06", "2022-02-18", "2022-01-17", "2022-01-03", "2021-12-06", "2021-11-15", "2021-09-13", "2021-07-26", "2021-06-09", "2021-03-22", "2021-02-01", "2020-10-12", "2020-08-17", "2020-06-22"], "items": [{"id": "item_1", "name": "ESR 1Hr.", "category": "血液常規 (CBC)", "ref": "男：2~10\n女：2~15", "desc": "血沉（紅血球沉降速率），可反映身體是否有發炎或感染反應。", "values": {"2026-08-27": "3", "2026-08-11": "8", "2026-06-18": "2", "2026-03-25": "7", "2026-03-05": "8", "2026-02-12": "10", "2025-12-17": "4", "2025-09-25": "2", "2025-08-28": "3", "2025-07-25": "2", "2025-03-13": "13", "2025-02-20": "8", "2025-02-10": "4", "2024-11-10": "8", "2024-08-19": "7", "2024-07-25": "7", "2024-07-04": "7", "2024-05-27": "7", "2024-02-29": "8", "2024-01-25": "4", "2024-01-04": "3", "2023-12-01": "6", "2023-09-04": "6", "2023-08-10": "7", "2023-06-12": "10", "2023-03-06": "10", "2023-02-09": "11", "2023-01-16": "8", "2022-11-21": "7", "2022-08-29": "13", "2022-07-28": "13", "2022-07-07": "8", "2022-06-06": "12", "2022-02-18": "12", "2022-01-17": "9", "2022-01-03": "7", "2021-11-15": "7", "2021-09-13": "7", "2021-07-26": "28", "2021-06-09": "8", "2021-03-22": "9", "2021-02-01": "32", "2020-10-12": "20", "2020-08-17": "34", "2020-06-22": "11"}}, {"id": "item_2", "name": "HB", "category": "血液常規 (CBC)", "ref": "男：13.1~17.2；\n女：11.0~15.2", "desc": "血紅素，檢查貧血或血液攜氧能力。", "values": {"2026-08-27": "11.3", "2026-08-11": "10.8", "2026-06-18": "11.2", "2026-03-25": "11", "2026-03-05": "11.4", "2026-02-12": "10.7", "2025-12-17": "11.7", "2025-09-25": "11.3", "2025-08-28": "11.1", "2025-07-25": "11.2", "2025-03-13": "11.8", "2025-02-20": "12.1", "2025-02-10": "12.4", "2024-11-10": "13", "2024-08-19": "12.6", "2024-07-25": "12.6", "2024-07-04": "13", "2024-05-27": "11.9", "2024-02-29": "12.9", "2024-01-25": "13.2", "2024-01-04": "13", "2023-12-01": "12.6", "2023-09-04": "13.2", "2023-08-10": "12.8", "2023-07-20": "12.4", "2023-06-12": "12.8", "2023-03-06": "12.7", "2023-02-09": "12.5", "2023-01-16": "12.7", "2022-11-21": "12.6", "2022-08-29": "11.9", "2022-07-28": "11.5", "2022-07-07": "12", "2022-06-06": "12.3", "2022-02-18": "12.3", "2022-01-17": "12.4", "2022-01-03": "12.3", "2021-12-06": "12.8", "2021-11-15": "13.1", "2021-09-13": "12.9", "2021-07-26": "12.1", "2021-06-09": "13", "2021-03-22": "12", "2021-02-01": "12.6", "2020-10-12": "12.1", "2020-08-17": "12.2", "2020-06-22": "12.2"}}, {"id": "item_3", "name": "HCT", "category": "血液常規 (CBC)", "ref": "男：39.6~51.5;\n女：34.8~46.3", "desc": "血比容，紅血球在血液中的比例，協助評估貧血或脫水。", "values": {"2026-08-27": "37.2", "2026-08-11": "34.6", "2026-06-18": "37.1", "2026-03-25": "36.1", "2026-03-05": "36.1", "2026-02-12": "35.1", "2025-12-17": "37.8", "2025-09-25": "36.3", "2025-08-28": "36.2", "2025-07-25": "35.5", "2025-03-13": "37.5", "2025-02-20": "38.8", "2025-02-10": "40.8", "2024-11-10": "40.7", "2024-08-19": "40.5", "2024-07-25": "39.2", "2024-07-04": "40.1", "2024-05-27": "38.2", "2024-02-29": "41.4", "2024-01-25": "40.9", "2024-01-04": "39.6", "2023-12-01": "39.5", "2023-09-04": "40.2", "2023-08-10": "39.9", "2023-07-20": "39.8", "2023-06-12": "40.8", "2023-03-06": "38.8", "2023-02-09": "39.4", "2023-01-16": "39.7", "2022-11-21": "39.7", "2022-07-28": "36.6", "2022-07-07": "38.5", "2022-06-06": "39.9", "2022-02-18": "38.9", "2022-01-17": "38.2", "2022-01-03": "38.4", "2021-12-06": "39.6", "2021-11-15": "41", "2021-09-13": "38.8", "2021-07-26": "37.7", "2021-06-09": "40.1", "2021-03-22": "35.4", "2021-02-01": "38.5", "2020-10-12": "36.2", "2020-08-17": "36.8", "2020-06-22": "35.6"}}, {"id": "item_4", "name": "MCH", "category": "血液常規 (CBC)", "ref": "25.5~33.2", "desc": "平均紅血球血紅素量，幫助分析貧血型態。", "values": {"2026-08-27": "23", "2026-08-11": "23.4", "2026-03-25": "24.1", "2026-03-05": "24.1", "2026-02-12": "23.8", "2025-12-17": "24.6", "2025-09-25": "24.4", "2025-08-28": "23.9", "2025-07-25": "24.1", "2025-03-13": "25.7", "2025-02-20": "25.4", "2025-02-10": "25.2", "2024-11-10": "27.1", "2024-08-19": "27.1", "2024-07-25": "27.6", "2024-07-04": "27.3", "2024-05-27": "26.9", "2024-02-29": "27.2", "2024-01-25": "27.8", "2024-01-04": "28.1", "2023-12-01": "27.9", "2023-09-04": "28", "2023-08-10": "27.8", "2023-07-20": "27.3", "2023-06-12": "27.2", "2023-03-06": "27.2", "2023-02-09": "26.7", "2023-01-16": "26.8", "2022-11-21": "26.5", "2022-08-29": "26.4", "2022-07-28": "26.5", "2022-07-07": "26", "2022-06-06": "26.1", "2022-02-18": "27.7", "2022-01-17": "27.6", "2022-01-03": "27.7", "2021-12-06": "27.5", "2021-11-15": "27.7", "2021-09-13": "28.2", "2021-07-26": "27.6", "2021-06-09": "27.8", "2021-03-22": "28.8", "2021-02-01": "28.4", "2020-10-12": "28.1", "2020-08-17": "28.9", "2020-06-22": "29.3"}}, {"id": "item_5", "name": "MCHC", "category": "血液常規 (CBC)", "ref": "31.0~34.9", "desc": "平均紅血球血紅素濃度，了解紅血球內血紅素的濃度。", "values": {"2026-08-27": "30.4", "2026-08-11": "31.2", "2026-03-25": "30.5", "2026-03-05": "31.6", "2026-02-12": "30.5", "2025-12-17": "31", "2025-09-25": "31.1", "2025-08-28": "30.7", "2025-07-25": "31.5", "2025-03-13": "31.5", "2025-02-20": "31.2", "2025-02-10": "30.4", "2024-11-10": "31.9", "2024-08-19": "31.1", "2024-07-25": "32.1", "2024-07-04": "32.4", "2024-05-27": "31.2", "2024-02-29": "31.2", "2024-01-25": "32.3", "2024-01-04": "32.8", "2023-12-01": "31.9", "2023-09-04": "32.8", "2023-08-10": "32.1", "2023-07-20": "31.2", "2023-06-12": "31.4", "2023-03-06": "32.7", "2023-02-09": "31.7", "2023-01-16": "32", "2022-11-21": "31.7", "2022-08-29": "30.3", "2022-07-28": "31.4", "2022-07-07": "31.2", "2022-06-06": "30.8", "2022-02-18": "31.6", "2022-01-17": "32.5", "2022-01-03": "32", "2021-12-06": "32.3", "2021-11-15": "32", "2021-09-13": "33.2", "2021-07-26": "32.1", "2021-06-09": "32.4", "2021-03-22": "33.9", "2021-02-01": "32.7", "2020-10-12": "33.4", "2020-08-17": "33.2", "2020-06-22": "34.3"}}, {"id": "item_6", "name": "MCV", "category": "血液常規 (CBC)", "ref": "80.9~99.3", "desc": "平均紅血球體積，判斷紅血球大小，診斷貧血類型。", "values": {"2026-08-27": "75.6", "2026-08-11": "74.9", "2026-03-25": "79", "2026-03-05": "76.3", "2026-02-12": "78", "2025-12-17": "79.6", "2025-09-25": "78.2", "2025-08-28": "78", "2025-07-25": "76.3", "2025-03-13": "81.5", "2025-02-20": "81.5", "2025-02-10": "82.9", "2024-11-10": "84.8", "2024-08-19": "87.1", "2024-07-25": "85.8", "2024-07-04": "84.1", "2024-05-27": "86.2", "2024-02-29": "87.3", "2024-01-25": "86.1", "2024-01-04": "85.7", "2023-12-01": "87.6", "2023-09-04": "85.4", "2023-08-10": "86.7", "2023-07-20": "87.7", "2023-06-12": "86.6", "2023-03-06": "83.1", "2023-02-09": "84.2", "2023-01-16": "83.8", "2022-11-21": "83.6", "2022-08-29": "87.3", "2022-07-28": "84.3", "2022-07-07": "83.5", "2022-06-06": "84.5", "2022-02-18": "87.6", "2022-01-17": "85.1", "2022-01-03": "86.5", "2021-12-06": "85", "2021-11-15": "86.7", "2021-09-13": "84.9", "2021-07-26": "86.1", "2021-06-09": "85.9", "2021-03-22": "84.9", "2021-02-01": "86.7", "2020-10-12": "84", "2020-08-17": "87.2", "2020-06-22": "85.4"}}, {"id": "item_7", "name": "PLT", "category": "血液常規 (CBC)", "ref": "150-378 \n最高不超過600", "desc": "血小板數量，與凝血功能有關。", "values": {"2026-08-28": "415", "2026-08-27": "394", "2026-08-11": "342", "2026-06-18": "386", "2026-03-25": "340", "2026-03-05": "350", "2026-02-12": "329", "2025-12-17": "369", "2025-09-25": "339", "2025-08-28": "315", "2025-07-25": "397", "2025-03-13": "381", "2025-02-20": "259", "2025-02-10": "367", "2024-11-10": "415", "2024-08-19": "358", "2024-07-25": "293", "2024-07-04": "366", "2024-05-27": "292", "2024-02-29": "327", "2024-01-25": "394", "2024-01-04": "292", "2023-12-01": "316", "2023-09-04": "342", "2023-08-10": "297", "2023-07-20": "321", "2023-06-12": "336", "2023-03-06": "315", "2023-02-09": "325", "2023-01-16": "316", "2022-11-21": "501", "2022-08-29": "376", "2022-07-28": "334", "2022-07-07": "306", "2022-06-06": "352", "2022-02-18": "331", "2022-01-17": "296", "2022-01-03": "276", "2021-12-06": "273", "2021-11-15": "328", "2021-09-13": "265", "2021-07-26": "315", "2021-06-09": "319", "2021-03-22": "281", "2021-02-01": "291", "2020-10-12": "279", "2020-08-17": "283", "2020-06-22": "300"}}, {"id": "item_8", "name": "PS (抹片型態)", "category": "血液常規 (CBC)", "ref": "無參考值", "desc": "周邊血液抹片，檢視血液細胞型態是否異常。", "values": {"2026-08-11": "XR", "2026-06-18": "-", "2026-03-05": "XN", "2026-02-12": "-", "2025-12-17": "-", "2025-09-25": "-", "2025-08-28": "-", "2025-07-25": "-", "2025-03-13": "-", "2025-02-20": "-", "2025-02-10": "-", "2024-11-10": "-", "2024-08-19": "-", "2024-07-25": "-", "2024-07-04": "-", "2024-05-27": "-", "2024-02-29": "-", "2024-01-25": "-", "2024-01-04": "-", "2023-12-01": "-", "2023-09-04": "-", "2023-08-10": "-", "2023-07-20": "-", "2023-06-12": "-", "2023-03-06": "-", "2023-02-09": "-", "2023-01-16": "-", "2022-11-21": "-", "2022-08-29": "-", "2022-07-28": "-", "2022-07-07": "-", "2022-06-06": "-", "2022-02-18": "-", "2022-01-17": "-", "2022-01-03": "-", "2021-12-06": "-", "2021-11-15": "-", "2021-09-13": "-", "2021-07-26": "-", "2021-06-09": "-", "2021-03-22": "-", "2021-02-01": "-", "2020-10-12": "-", "2020-08-17": "-", "2020-06-22": "-"}}, {"id": "item_9", "name": "RBC", "category": "血液常規 (CBC)", "ref": "男：4.21~5.9；\n女：3.78~5.25", "desc": "紅血球計數，評估貧血或脫水情形。", "values": {"2026-08-28": "4.96", "2026-08-27": "4.92", "2026-08-11": "4.62", "2026-06-18": "4.62", "2026-03-25": "4.57", "2026-03-05": "4.73", "2025-12-17": "4.75", "2025-09-25": "4.64", "2025-08-28": "4.64", "2025-07-25": "4.65", "2025-03-13": "4.6", "2025-02-20": "4.76", "2025-02-10": "4.92", "2024-11-10": "4.8", "2024-08-19": "4.65", "2024-07-25": "4.57", "2024-07-04": "4.77", "2024-05-27": "4.43", "2024-02-29": "4.74", "2024-01-25": "4.75", "2024-01-04": "4.62", "2023-12-01": "4.51", "2023-09-04": "4.71", "2023-08-10": "4.6", "2023-07-20": "4.54", "2023-06-12": "4.71", "2023-03-06": "4.67", "2023-02-09": "4.68", "2023-01-16": "4.74", "2022-11-21": "4.75", "2022-08-29": "4.5", "2022-07-28": "4.34", "2022-07-07": "4.61", "2022-06-06": "4.72", "2022-02-18": "4.44", "2022-01-17": "4.49", "2022-01-03": "4.44", "2021-12-06": "4.66", "2021-11-15": "4.73", "2021-09-13": "4.57", "2021-07-26": "4.38", "2021-06-09": "4.67", "2021-03-22": "4.17", "2021-02-01": "4.44", "2020-10-12": "4.31", "2020-08-17": "4.22", "2020-06-22": "4.17"}}, {"id": "item_10", "name": "RDW-CV", "category": "血液常規 (CBC)", "ref": "11.6-15", "desc": "紅血球體積分布寬度，評估紅血球大小變異。", "values": {"2026-08-28": "15.9", "2026-08-27": "15.9", "2026-08-11": "15.7", "2026-06-18": "16.1", "2026-03-25": "15.3", "2026-03-05": "14.5", "2025-12-17": "16.1", "2025-09-25": "15.4", "2025-08-28": "15.6", "2025-07-25": "15.1", "2025-03-13": "15.9", "2025-02-20": "16", "2025-02-10": "15.2", "2024-11-10": "13.7", "2024-08-19": "14.2", "2024-07-25": "14.4", "2024-07-04": "13.5", "2024-05-27": "13.2", "2024-02-29": "13.4", "2024-01-25": "13.1", "2024-01-04": "12.9", "2023-12-01": "13", "2023-09-04": "14.3", "2023-08-10": "14.5", "2023-07-20": "14.4", "2023-06-12": "14.6", "2023-03-06": "14.3", "2023-02-09": "14.4", "2023-01-16": "14.6", "2022-11-21": "13.9", "2022-08-29": "13.9", "2022-07-28": "13.7", "2022-07-07": "13.2", "2022-06-06": "13.5", "2022-02-18": "13.1", "2022-01-17": "12.9", "2022-01-03": "13.2", "2021-12-06": "13", "2021-11-15": "12.8", "2021-09-13": "12.4", "2021-07-26": "13.1", "2021-06-09": "13.1", "2021-03-22": "12.9", "2021-02-01": "12.8", "2020-10-12": "12.5", "2020-08-17": "12.4", "2020-06-22": "13.2"}}, {"id": "item_11", "name": "WBC", "category": "血液常規 (CBC)", "ref": "3.25-9.16", "desc": "白血球數量，反映感染、發炎或免疫狀況。", "values": {"2026-08-28": "14.8", "2026-08-27": "6.35", "2026-08-11": "6.44", "2026-06-18": "7.41", "2026-03-25": "7.65", "2026-03-05": "5.75", "2026-02-12": "5.91", "2025-12-17": "5.48", "2025-09-25": "5.92", "2025-08-28": "5.25", "2025-07-25": "6.13", "2025-03-13": "6.5", "2025-02-20": "6.98", "2025-02-10": "12.33", "2024-11-10": "11.39", "2024-08-19": "7.3", "2024-07-25": "6.86", "2024-07-04": "6.63", "2024-05-27": "5.94", "2024-02-29": "8.55", "2024-01-25": "11.99", "2024-01-04": "6.27", "2023-12-01": "7.07", "2023-09-04": "6.12", "2023-08-10": "9.19", "2023-07-20": "5.55", "2023-06-12": "7.54", "2023-03-06": "7.07", "2023-02-09": "6.46", "2023-01-16": "7.17", "2022-11-21": "12.06", "2022-08-29": "8.09", "2022-07-28": "6.56", "2022-07-07": "8.74", "2022-06-06": "8.18", "2022-02-18": "7.19", "2022-01-17": "6.81", "2022-01-03": "6.66", "2021-12-06": "7.67", "2021-11-15": "6.2", "2021-09-13": "7.69", "2021-07-26": "8.01", "2021-06-09": "6.99", "2021-03-22": "7.62", "2021-02-01": "7.05", "2020-10-12": "7.79", "2020-08-17": "9.69", "2020-06-22": "8.87"}}, {"id": "item_12", "name": "Aty.Lym", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "異型淋巴球，常見於病毒感染。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-17": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_13", "name": "Band", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "帶狀核球，年輕中性白血球，升高時可能是感染。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-17": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_14", "name": "Baso", "category": "白血球分類 (DC)", "ref": "0.2-1.6", "desc": "嗜鹼性白血球，與過敏反應或慢性病變有關。", "values": {"2026-08-28": "0.1", "2026-08-27": "0.2", "2026-08-11": "0.5", "2026-06-18": "0.3", "2026-03-25": "0.3", "2026-03-05": "0.2", "2026-02-12": "0.5", "2025-12-17": "0.4", "2025-09-25": "0.3", "2025-08-28": "0.6", "2025-07-25": "0.3", "2025-03-13": "0.5", "2025-02-20": "0.3", "2025-02-10": "0.1", "2024-11-10": "0.2", "2024-08-19": "0.5", "2024-07-25": "0.3", "2024-07-04": "0.3", "2024-05-27": "0.2", "2024-02-29": "0.2", "2024-01-25": "0.1", "2024-01-04": "0.3", "2023-12-01": "0.4", "2023-09-04": "0.3", "2023-08-10": "0.3", "2023-07-20": "0.4", "2023-06-12": "0.3", "2023-03-06": "0.3", "2023-02-09": "0.3", "2023-01-16": "0.3", "2022-11-21": "0.1", "2022-08-29": "0.4", "2022-07-28": "0.3", "2022-07-07": "0.2", "2022-06-06": "0.4", "2022-02-18": "0.4", "2022-01-17": "0.3", "2022-01-03": "0.3", "2021-12-06": "0.3", "2021-11-15": "0.3", "2021-09-13": "0.1", "2021-07-26": "0.4", "2021-06-09": "0.3", "2021-03-22": "0.3", "2021-02-01": "0.4", "2020-10-12": "0.3", "2020-08-17": "0.3", "2020-06-22": "0.2"}}, {"id": "item_15", "name": "Blast", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "未成熟白血球，若升高，可能是血癌指標。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-17": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_16", "name": "Eos", "category": "白血球分類 (DC)", "ref": "0.3-7.9", "desc": "嗜酸性白血球，與過敏、寄生蟲感染有關。", "values": {"2026-08-28": "0.1", "2026-08-27": "3.3", "2026-08-11": "4.2", "2026-06-18": "2.3", "2026-03-05": "3.1", "2026-02-12": "4.4", "2025-12-17": "2.9", "2025-09-25": "4.6", "2025-08-28": "5.5", "2025-07-25": "5.1", "2025-03-13": "6.5", "2025-02-20": "1.9", "2025-02-10": "0.5", "2024-11-10": "0.8", "2024-08-19": "1.9", "2024-07-25": "2.3", "2024-07-04": "1.2", "2024-05-27": "3.9", "2024-02-29": "2.6", "2024-01-25": "0.1", "2024-01-04": "2.2", "2023-12-01": "3.7", "2023-09-04": "2", "2023-08-10": "0.9", "2023-07-20": "3.8", "2023-06-12": "1.5", "2023-03-06": "4.1", "2023-02-09": "2.8", "2023-01-16": "1.5", "2022-11-21": "0.1", "2022-08-29": "1.9", "2022-07-28": "1.8", "2022-07-07": "1.9", "2022-06-06": "1.8", "2022-02-18": "1.8", "2022-01-17": "1.8", "2022-01-03": "2.3", "2021-12-06": "1.6", "2021-11-15": "1.1", "2021-09-13": "1", "2021-07-26": "1.4", "2021-06-09": "1.7", "2021-03-22": "1", "2021-02-01": "1.3", "2020-10-12": "2.2", "2020-08-17": "1.2", "2020-06-22": "0.9"}}, {"id": "item_17", "name": "Lym.", "category": "白血球分類 (DC)", "ref": "18-48.8", "desc": "淋巴球，主要負責免疫功能。", "values": {"2026-08-28": "14.3", "2026-08-27": "25.8", "2026-08-11": "23", "2026-06-18": "29", "2026-03-25": "30.2", "2026-03-05": "26.4", "2026-02-12": "20.5", "2025-12-17": "29.4", "2025-09-25": "22.5", "2025-08-28": "26.1", "2025-07-25": "22.7", "2025-03-13": "22.8", "2025-02-20": "22.2", "2025-02-10": "13.5", "2024-11-10": "25.8", "2024-08-19": "17.5", "2024-07-25": "24.1", "2024-07-04": "21.9", "2024-05-27": "25.4", "2024-02-29": "16.4", "2024-01-25": "14.6", "2024-01-04": "20.3", "2023-12-01": "21.6", "2023-09-04": "33.8", "2023-08-10": "17.6", "2023-07-20": "25.8", "2023-06-12": "15.8", "2023-03-06": "22.5", "2023-02-09": "23.8", "2023-01-16": "19.4", "2022-11-21": "10.2", "2022-08-29": "19.4", "2022-07-28": "21", "2022-07-07": "20", "2022-06-06": "23.7", "2022-02-18": "19.3", "2022-01-03": "27.9", "2021-12-06": "24.8", "2021-11-15": "24.2", "2021-09-13": "18.9", "2021-07-26": "21.7", "2021-06-09": "23.3", "2021-03-22": "20.1", "2021-02-01": "26.4", "2020-10-12": "23.2", "2020-08-17": "21.4", "2020-06-22": "20.9"}}, {"id": "item_18", "name": "Meta", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "中幼粒細胞，若出現較多，可能是感染或骨髓異常。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_19", "name": "Mono", "category": "白血球分類 (DC)", "ref": "3.3-8.9", "desc": "單核球，與慢性感染有關。", "values": {"2026-08-28": "4.1", "2026-08-27": "4.4", "2026-08-11": "4.2", "2026-06-18": "6.3", "2026-03-25": "5.9", "2026-03-05": "4.5", "2026-02-12": "5.1", "2025-12-17": "6.4", "2025-09-25": "4.2", "2025-08-28": "5.5", "2025-07-25": "5.4", "2025-03-13": "5.1", "2025-02-20": "6.4", "2025-02-10": "5.2", "2024-11-10": "5", "2024-08-19": "4.7", "2024-07-25": "5.2", "2024-07-04": "5", "2024-05-27": "4", "2024-02-29": "4.2", "2024-01-25": "4.2", "2024-01-04": "4.3", "2023-12-01": "5", "2023-09-04": "4.2", "2023-08-10": "5", "2023-07-20": "5.2", "2023-06-12": "5", "2023-03-06": "4.8", "2023-02-09": "5.4", "2023-01-16": "5.4", "2022-11-21": "6.8", "2022-08-29": "3.8", "2022-07-28": "4.1", "2022-07-07": "3.8", "2022-06-06": "5", "2022-02-18": "4.2", "2022-01-03": "5.3", "2021-12-06": "4.6", "2021-11-15": "5.2", "2021-09-13": "3.4", "2021-07-26": "4.2", "2021-06-09": "3.6", "2021-03-22": "3.5", "2021-02-01": "4.7", "2020-10-12": "4", "2020-08-17": "3.7", "2020-06-22": "5"}}, {"id": "item_20", "name": "Myelo", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "骨髓球，若出現，提示骨髓異常。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_21", "name": "Normobl", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "正紅血球母細胞，若出現可能是骨髓問題或重症。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_22", "name": "PS (自動分類)", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "周邊血液抹片，檢視血液細胞型態是否異常。", "values": {"2026-08-28": "auto dc", "2026-08-27": "auto dc", "2026-06-18": "auto dc", "2026-03-25": "auto dc", "2026-02-12": "auto dc", "2025-12-17": "auto dc", "2025-09-25": "auto dc", "2025-08-28": "auto dc", "2025-07-25": "auto dc", "2025-03-13": "auto dc", "2025-02-20": "auto dc", "2025-02-10": "-", "2024-11-10": "auto dc", "2024-08-19": "auto dc", "2024-07-25": "auto dc", "2024-07-04": "auto dc", "2024-05-27": "auto dc", "2024-02-29": "auto dc", "2024-01-25": "auto dc", "2024-01-04": "auto dc", "2023-12-01": "auto dc", "2023-09-04": "auto dc", "2023-08-10": "auto dc", "2023-07-20": "auto dc", "2023-06-12": "auto dc", "2023-03-06": "auto dc", "2023-02-09": "auto dc", "2023-01-16": "auto dc", "2022-11-21": "auto dc", "2022-08-29": "auto dc", "2022-07-28": "auto dc", "2022-07-07": "auto dc", "2022-06-06": "auto dc", "2022-02-18": "auto dc", "2022-01-03": "auto dc", "2021-11-15": "auto dc", "2021-09-13": "-", "2021-07-26": "auto dc", "2021-06-09": "auto dc", "2021-03-22": "-", "2021-02-01": "-", "2020-10-12": "-", "2020-08-17": "-", "2020-06-22": "-"}}, {"id": "item_23", "name": "PlasmaCell", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "漿細胞，與免疫系統活化有關。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_24", "name": "Promyl.", "category": "白血球分類 (DC)", "ref": "無參考值", "desc": "早幼粒細胞，若升高，可能是白血病。", "values": {"2026-08-28": "0", "2026-08-27": "0", "2026-08-11": "0", "2026-06-18": "0", "2026-03-25": "0", "2026-03-05": "0", "2026-02-12": "0", "2025-12-17": "0", "2025-09-25": "0", "2025-08-28": "0", "2025-07-25": "0", "2025-03-13": "0", "2025-02-20": "0", "2025-02-10": "0", "2024-11-10": "0", "2024-08-19": "0", "2024-07-25": "0", "2024-07-04": "0", "2024-05-27": "0", "2024-02-29": "0", "2024-01-25": "0", "2024-01-04": "0", "2023-12-01": "0", "2023-09-04": "0", "2023-08-10": "0", "2023-07-20": "0", "2023-06-12": "0", "2023-03-06": "0", "2023-02-09": "0", "2023-01-16": "0", "2022-11-21": "0", "2022-08-29": "0", "2022-07-28": "0", "2022-07-07": "0", "2022-06-06": "0", "2022-02-18": "0", "2022-01-03": "0", "2021-12-06": "0", "2021-11-15": "0", "2021-09-13": "0", "2021-07-26": "0", "2021-06-09": "0", "2021-03-22": "0", "2021-02-01": "0", "2020-10-12": "0", "2020-08-17": "0", "2020-06-22": "0"}}, {"id": "item_25", "name": "Seg", "category": "白血球分類 (DC)", "ref": "41.6-74.4", "desc": "成熟中性白血球，與細菌感染相關。", "values": {"2026-08-28": "81.4", "2026-08-27": "66.3", "2026-08-11": "68.1", "2026-06-18": "62.1", "2026-03-25": "61.8", "2026-03-05": "65.8", "2026-02-12": "69.5", "2025-12-17": "60.9", "2025-09-25": "68.4", "2025-08-28": "62.3", "2025-07-25": "66.5", "2025-03-13": "65.1", "2025-02-20": "69.2", "2025-02-10": "80.7", "2024-11-10": "68.2", "2024-08-19": "75.4", "2024-07-25": "68.1", "2024-07-04": "71.6", "2024-05-27": "66.5", "2024-02-29": "76.6", "2024-01-25": "81", "2024-01-04": "72.9", "2023-12-01": "69.3", "2023-09-04": "59.7", "2023-08-10": "76.2", "2023-07-20": "64.8", "2023-06-12": "77.4", "2023-03-06": "68.3", "2023-02-09": "67.7", "2023-01-16": "73.4", "2022-11-21": "82.8", "2022-08-29": "74.5", "2022-07-28": "74.1", "2022-07-07": "74.1", "2022-06-06": "69.1", "2022-02-18": "74.3", "2022-01-03": "64.2", "2021-11-15": "69.2", "2021-09-13": "76.6", "2021-07-26": "72.3", "2021-06-09": "71.1", "2021-03-22": "75.1", "2021-02-01": "67.2", "2020-10-12": "70.3", "2020-08-17": "73.4", "2020-06-22": "73"}}, {"id": "item_26", "name": "CRE", "category": "腎功能與電解質", "ref": "0.6-1.3", "desc": "血清肌酸酐，反映腎功能。", "values": {"2026-08-27": "0.68", "2026-08-11": "0.6", "2026-06-18": "0.69", "2026-03-25": "0.7", "2026-03-05": "0.6", "2026-02-12": "0.56", "2025-12-17": "0.7", "2025-09-25": "0.7", "2025-07-25": "0.6", "2025-03-13": "0.62", "2025-02-10": "0.8", "2024-11-10": "0.7", "2024-08-19": "0.7", "2024-07-25": "0.72", "2024-07-04": "0.78", "2024-05-27": "0.6", "2024-02-29": "0.7", "2024-01-25": "0.7", "2024-01-04": "0.7", "2023-12-01": "0.6", "2023-09-04": "0.6", "2023-08-10": "0.6", "2023-07-20": "0.7", "2023-06-12": "0.7", "2023-03-06": "0.7", "2023-02-09": "0.7", "2023-01-16": "0.7", "2022-11-21": "0.8", "2022-08-29": "0.8", "2022-07-28": "0.7", "2022-07-07": "0.7", "2022-06-06": "0.7", "2022-02-18": "0.7", "2022-01-03": "0.6", "2021-11-15": "0.7", "2021-09-13": "0.6", "2021-07-26": "0.7", "2021-06-09": "0.6", "2021-03-22": "0.6", "2021-02-01": "0.7", "2020-10-12": "0.7", "2020-08-17": "0.6", "2020-06-22": "0.7", "2025-08-28": "0.57", "2025-02-20": "0.63", "2021-12-06": "0.7"}}, {"id": "item_27", "name": "eGFR", "category": "腎功能與電解質", "ref": "無參考值", "desc": "推估腎絲球過濾率，腎功能的指標。", "values": {"2026-03-25": "116.3", "2026-02-12": "131.7", "2025-12-17": "96.4", "2025-09-25": "96.4", "2025-08-28": "129.8", "2025-07-25": "115.1", "2025-03-13": "117.8", "2025-02-20": "115.7", "2025-02-10": "87.8", "2024-11-10": "97", "2024-08-19": "97", "2024-07-25": "99.8", "2024-07-04": "91", "2024-05-27": "115.9", "2024-02-29": "103.1", "2024-01-25": "103.1", "2024-01-04": "103.1", "2023-12-01": "123.9", "2023-09-04": "123.9", "2023-08-10": "123.9", "2023-07-20": "103.7", "2023-06-12": "103.7", "2023-03-06": "103.7", "2023-02-09": "103.7", "2023-01-16": "103.7", "2022-11-21": "89.5", "2022-08-29": "88.9", "2022-07-28": "104.4", "2022-07-07": "104.4", "2022-06-06": "104.4", "2022-02-18": "104.4", "2022-01-03": "124.8", "2021-11-15": "104.4", "2021-09-13": "125.6", "2021-07-26": "105.1", "2021-06-09": "125.6", "2021-03-22": "125.6", "2021-02-01": "105.1", "2020-10-12": "105.9", "2020-08-17": "126.5", "2020-06-22": "105.9"}}, {"id": "item_28", "name": "ALT", "category": "肝功能與發炎指標", "ref": "<41", "desc": "肝臟酵素，檢查肝細胞是否受損。", "values": {"2026-08-28": "21", "2026-08-27": "22", "2026-08-11": "26", "2026-06-18": "28", "2026-03-25": "20", "2026-03-05": "21", "2026-02-12": "15", "2025-12-17": "20", "2025-09-25": "21", "2025-08-28": "16", "2025-07-25": "16", "2025-03-13": "22", "2025-02-20": "57", "2025-02-10": "27", "2024-11-10": "20", "2024-08-19": "17", "2024-07-25": "14", "2024-07-04": "16", "2024-05-27": "14", "2024-02-29": "14", "2024-01-25": "13", "2024-01-04": "15", "2023-12-01": "14", "2023-09-04": "16", "2023-08-10": "13", "2023-07-20": "13", "2023-06-12": "16", "2023-03-06": "15", "2023-02-09": "13", "2023-01-16": "14", "2022-11-21": "12", "2022-08-29": "14", "2022-07-28": "10", "2022-07-07": "10", "2022-06-06": "14", "2022-02-18": "14", "2022-01-03": "13", "2021-11-15": "14", "2021-09-13": "14", "2021-07-26": "9", "2021-06-09": "14", "2021-03-22": "10", "2021-02-01": "15", "2020-10-12": "16", "2020-08-17": "15", "2020-06-22": "17"}}, {"id": "item_29", "name": "hsCRP", "category": "肝功能與發炎指標", "ref": "<  1 (評估感染或發炎性疾病)；\nRecommended Cardiac risk assessment categories：\n Low < 0.1 ,\nAverage 0.1~0.3 ,\nHigh > 0.3", "desc": "高敏感性C反應蛋白，偵測身體是否有發炎或感染。", "values": {"2026-08-28": "0.06", "2026-08-27": "0.09", "2026-06-18": "0.09", "2026-03-25": "0.08", "2026-02-12": "0.05", "2025-12-17": "0.04", "2025-09-25": "0.07", "2025-08-28": "0.05", "2025-07-25": "0.03", "2025-03-13": "0.11", "2025-02-20": "0.22", "2025-02-10": "0.03", "2024-11-10": "0.04", "2024-08-19": "0.05", "2024-07-25": "0.06", "2024-07-04": "0.12", "2024-05-27": "0.03", "2024-02-29": "0.07", "2024-01-25": "0.02", "2024-01-04": "0.05", "2023-12-01": "0.04", "2023-09-04": "0.03", "2023-08-10": "0.06", "2023-07-20": "0.04", "2023-06-12": "0.13", "2023-03-06": "0.12", "2023-02-09": "0.24", "2023-01-16": "0.2", "2022-11-21": "<0.03", "2022-08-29": "0.21", "2022-07-28": "0.19", "2022-07-07": "0.11", "2022-06-06": "0.09", "2022-02-18": "0.14", "2022-01-17": "0.08", "2022-01-03": "0.05", "2021-12-06": "0.18", "2021-11-15": "0.08", "2021-09-13": "0.05", "2021-07-26": "0.06", "2021-06-09": "0.04", "2021-03-22": "0.1", "2021-02-01": "0.06", "2020-10-12": "0.14", "2020-08-17": "0.09", "2020-06-22": "0.05"}}, {"id": "item_30", "name": "PT", "category": "凝血功能", "ref": "9.4~12.5 sec", "desc": "凝血酶原時間，檢查凝血功能。", "values": {"2021-12-06": "10.2"}}, {"id": "item_31", "name": "ID+DS Blood.#1", "category": "細菌培養/感染", "ref": "No growth (陰性)", "desc": "主要用來診斷血液感染（敗血症），確定感染源並選擇正確的抗生素。\n常見感染菌：金黃色葡萄球菌、革蘭陰性菌等。", "values": {"2021-12-06": "No rowth after 5 days"}}, {"id": "item_32", "name": "NT-pro BNP", "category": "心臟/感染指標", "ref": "<125 pg/mL", "desc": "心臟衰竭的指標。", "values": {"2021-12-06": "8.07"}}, {"id": "item_33", "name": "Procalcitonin", "category": "心臟/感染指標", "ref": "<0.05 ng/mL", "desc": "降鈣素原，細菌感染或敗血症指標。", "values": {"2021-12-06": "0.03"}}, {"id": "item_34", "name": "Ｋ", "category": "腎功能與電解質", "ref": "3.5~5.1 mmol/L", "desc": "血鉀，影響心臟與肌肉功能。", "values": {"2021-12-06": "4"}}, {"id": "item_35", "name": "Na", "category": "腎功能與電解質", "ref": "136~145 mmol/L", "desc": "血鈉，維持體液平衡的重要離子。", "values": {"2021-12-06": "136"}}, {"id": "item_36", "name": "D-dimer", "category": "凝血功能", "ref": "<=0.56", "desc": "血栓分解產物，升高時可能有血栓。", "values": {"2026-08-27": "<0.19", "2026-08-11": "<0.19", "2026-03-05": "<0.19", "2026-02-12": "<0.19", "2025-09-25": "<0.19", "2025-08-28": "<0.19", "2025-03-13": "<0.19", "2025-02-20": "0.21", "2024-07-04": "0.19", "2024-02-29": "<0.19", "2024-01-25": "0.59", "2023-08-10": "<0.19", "2022-07-28": "<0.19", "2022-07-07": "<0.19", "2022-02-18": "0.23", "2021-12-06": "0.36"}}, {"id": "item_37", "name": "aPTT", "category": "凝血功能", "ref": "24.3~32.7 sec", "desc": "活化部分凝血活酶時間，評估內在凝血路徑功能。", "values": {"2021-12-06": "29"}}, {"id": "item_38", "name": "PT INR", "category": "凝血功能", "ref": "0.85~1.15", "desc": "國際標準化比率，主要用來監測抗凝血藥物效果。", "values": {"2021-12-06": "0.95"}}, {"id": "item_39", "name": "WBC esterase", "category": "尿液檢查", "ref": "Negative (-)", "desc": "白血球酯酶，尿液感染的篩檢。", "values": {"2021-12-06": "2+"}}, {"id": "item_40", "name": "ID+DS Urine#3", "category": "細菌培養/感染", "ref": "No growth / <10,000 CFU/mL", "desc": "可以找出泌尿道感染的細菌類型，並指導醫生選擇有效的抗生素治療。", "values": {"2024-05-27": "Gram pos. coccus 5000", "2024-01-25": "Streptococcus agalactiae 10,000", "2022-01-03": "Gram pos coccus 20000", "2021-12-06": "Gram neg bacillus 1000"}}, {"id": "item_41", "name": "ID+DS Urine#2", "category": "細菌培養/感染", "ref": "No growth / <10,000 CFU/mL", "desc": "可以找出泌尿道感染的細菌類型，並指導醫生選擇有效的抗生素治療。", "values": {"2024-05-27": "Gram neg. bacillus 3000", "2024-01-25": "Gram pos. coccus 10,000", "2022-01-03": "Gram pos coccus 20000", "2021-12-06": "Gram pos coccus 12000"}}, {"id": "item_42", "name": "ID+DS Urine#1", "category": "細菌培養/感染", "ref": "No growth / <10,000 CFU/mL", "desc": "可以找出泌尿道感染的細菌類型，並指導醫生選擇有效的抗生素治療。", "values": {"2024-11-10": "Multiple colonial morphotypes present;possible contamination", "2024-08-19": "Multiple colonial morphotypes present;possible contamination", "2024-05-27": "Streptococcus agalactiae 10,000", "2024-01-25": "Streptococcus agalactiae 10,000", "2022-01-03": "Streptococcus agalactiae >100000", "2021-12-06": "Streptococcus agalactiae 6000"}}, {"id": "item_43", "name": "Albumin", "category": "尿液檢查", "ref": "<30 mg/L (陰性)", "desc": "尿中白蛋白，早期腎損傷的指標。", "values": {"2021-12-06": "10"}}, {"id": "item_44", "name": "Albumin/Creatinine", "category": "尿液檢查", "ref": "<30 mg/g (Normal)", "desc": "白蛋白與肌酸酐比值，精確評估微量蛋白尿。", "values": {"2025-09-25": "4.4", "2021-12-06": "Normal(<30)"}}, {"id": "item_45", "name": "Bil", "category": "尿液檢查", "ref": "Negative (-)", "desc": "尿中膽紅素，與肝膽疾病有關。", "values": {"2021-12-06": "-"}}, {"id": "item_46", "name": "Creatinine", "category": "尿液檢查", "ref": "20~320 mg/dL (隨機尿)", "desc": "尿中肌酸酐，協助評估腎功能。", "values": {"2021-12-06": "100"}}, {"id": "item_47", "name": "Glu.", "category": "尿液檢查", "ref": "Negative (-)", "desc": "尿糖，評估糖尿病控制情形。", "values": {"2021-12-06": "-"}}, {"id": "item_48", "name": "Ketone", "category": "尿液檢查", "ref": "Negative (-)", "desc": "尿酮體，糖尿病酮酸中毒或飢餓時升高。", "values": {"2021-12-06": "-"}}, {"id": "item_49", "name": "Nitrite", "category": "尿液檢查", "ref": "Negative (-)", "desc": "亞硝酸鹽，提示細菌感染。", "values": {"2021-12-06": "-"}}, {"id": "item_50", "name": "O.B", "category": "尿液檢查", "ref": "Negative (-)", "desc": "尿隱血，可能是泌尿道出血。", "values": {"2021-12-06": "-"}}, {"id": "item_51", "name": "Protein", "category": "尿液檢查", "ref": "Negative (-)", "desc": "尿蛋白，腎臟疾病指標。", "values": {"2021-12-06": "-"}}, {"id": "item_52", "name": "Sp. Gr.", "category": "尿液檢查", "ref": "1.005~1.030", "desc": "尿比重，尿液濃縮或稀釋能力。", "values": {"2021-12-06": "1.015"}}, {"id": "item_53", "name": "Urobil.", "category": "尿液檢查", "ref": "<=1.5 mg/dL (正常)", "desc": "尿尿膽素原，與肝膽疾病有關。", "values": {"2021-12-06": "<=1.5"}}, {"id": "item_54", "name": "ID+DS Urine#4", "category": "細菌培養/感染", "ref": "No growth / <10,000 CFU/mL", "desc": "可以找出泌尿道感染的細菌類型，並指導醫生選擇有效的抗生素治療。", "values": {"2022-01-03": "Gram neg.bacillus 2000", "2021-12-06": "Gram pos bacillus 15000"}}, {"id": "item_55", "name": "pH", "category": "尿液檢查", "ref": "5.0~8.0", "desc": "尿液酸鹼值，幫助判斷代謝狀況或感染。", "values": {"2021-12-06": "5.5"}}, {"id": "item_56", "name": "Anti-HCV Ab", "category": "病毒與免疫檢查", "ref": "Negative (陰性)", "desc": "C型肝炎抗體，檢查是否有C型肝炎病毒感染。", "values": {"2022-01-17": "Negative"}}, {"id": "item_57", "name": "Anti-HBc", "category": "病毒與免疫檢查", "ref": "判讀標準(Sample RLU-to-Cutoff RLU Ratio, S/CO)：\nNegative：＜1.0；\nPositive：≧1.0", "desc": "B型肝炎核心抗體，過去或現有B型肝炎感染的指標。", "values": {"2022-01-17": "Negative"}}, {"id": "item_58", "name": "Anti-HBs", "category": "病毒與免疫檢查", "ref": "Negative：<10.00 mIU/mL；\nPositive：≧10.00 mIU/mL", "desc": "B型肝炎表面抗體，免疫保護指標（如打過疫苗）。", "values": {"2026-02-12": "negative(<2.5)", "2025-02-20": "negative(<2.5)", "2022-01-17": "Negative(<2.5)"}}, {"id": "item_59", "name": "HBsAg", "category": "病毒與免疫檢查", "ref": "Negative：＜ 0.05 IU/mL；\nPositve：≧ 0.05 IU/mL", "desc": "B型肝炎表面抗原，檢查是否有B型肝炎現症感染。", "values": {"2026-02-12": "negative", "2025-02-20": "negative", "2024-01-04": "negative", "2022-01-17": "Negative"}}, {"id": "item_60", "name": "Anti-Nuclear Antibody", "category": "病毒與免疫檢查", "ref": "Negative (<1:80)", "desc": "抗核抗體，檢查自體免疫疾病如紅斑性狼瘡。", "values": {"2022-01-17": "Negative at 1:80"}}, {"id": "item_61", "name": "C4 Quantitation", "category": "病毒與免疫檢查", "ref": "19-52mg/dl", "desc": "補體C4量，常搭配C3一起檢查免疫疾病。", "values": {"2026-02-12": "32.85", "2025-08-28": "30.97", "2025-02-20": "42.21", "2024-07-04": "37.99", "2024-01-04": "37.02", "2023-07-20": "33.03", "2023-01-16": "40.44", "2022-01-17": "37.31"}}, {"id": "item_62", "name": "C3 Quantitation", "category": "病毒與免疫檢查", "ref": "87~200mg/dl", "desc": "補體C3量，免疫系統活動的指標。", "values": {"2026-02-12": "136.99", "2025-08-28": "132.24", "2025-02-20": "167.71", "2024-07-04": "152.08", "2024-01-04": "151.04", "2023-07-20": "129.09", "2023-01-16": "156.97", "2022-01-17": "142.14"}}, {"id": "item_63", "name": "IgM", "category": "病毒與免疫檢查", "ref": "45-281mg/dL", "desc": "IgM升高通常代表急性感染或近期感染", "values": {"2025-02-20": "21.86", "2024-07-04": "23.27", "2023-07-20": "30.78", "2023-01-16": "38.69", "2022-07-07": "50.87", "2022-01-17": "80.02"}}, {"id": "item_64", "name": "IgA", "category": "病毒與免疫檢查", "ref": "66-433mg/dL", "desc": "IgA異常可能與慢性感染、免疫缺陷或自體免疫疾病（如IGA腎病變）有關", "values": {"2026-02-12": "126.14", "2025-08-28": "125.8", "2025-02-20": "145.8", "2024-07-04": "138.96", "2024-01-04": "162.42", "2023-07-20": "162.75", "2023-01-16": "174.74", "2022-07-07": "197.73", "2022-01-17": "195.67"}}, {"id": "item_65", "name": "IgG", "category": "病毒與免疫檢查", "ref": "635-1741mg/dL", "desc": "IgG升高可能是慢性感染、自體免疫疾病，下降則可能是免疫功能不足。", "values": {"2026-02-12": "853.78", "2025-08-28": "867.21", "2025-02-20": "873.04", "2024-07-04": "918.49", "2024-01-04": "1055.02", "2023-07-20": "990.86", "2023-01-16": "1007.79", "2022-07-07": "1089.49", "2022-01-17": "1103.47"}}, {"id": "item_66", "name": "RA Factor", "category": "病毒與免疫檢查", "ref": "<15.9", "desc": "類風濕因子，檢查類風濕性關節炎。", "values": {"2022-01-17": "<10"}}, {"id": "item_67", "name": "Alb", "category": "肝功能與發炎指標", "ref": "3.5~5.7", "desc": "下降（常見）：可能是肝臟功能異常、腎臟病、營養不良、慢性疾病。\n上升（較少見）：通常是脫水導致。", "values": {"2026-08-27": "4.6", "2026-08-11": "4.6", "2026-03-05": "4.7", "2026-02-12": "4.5", "2025-09-25": "4.4", "2025-08-28": "4.7", "2025-03-13": "4.6", "2025-02-20": "4.6", "2024-07-25": "4.6", "2024-02-29": "4.7", "2023-08-10": "4.8", "2023-07-20": "4.8", "2023-01-16": "4.9", "2022-07-28": "10", "2022-07-07": "4.5", "2022-02-18": "4.5"}}, {"id": "item_68", "name": "Free T4", "category": "甲狀腺功能", "ref": "0.7~1.48ng/dL", "desc": "游離甲狀腺素，評估甲狀腺功能。", "values": {"2025-03-13": "0.88"}}, {"id": "item_69", "name": "hsTSH", "category": "甲狀腺功能", "ref": "0.32~4.94uIU/mL", "desc": "高敏感性促甲狀腺激素，初步篩檢甲狀腺功能是否正常。", "values": {"2025-03-13": "2.324"}}, {"id": "item_70", "name": "HbA1c", "category": "血糖與血脂代謝", "ref": "4.0-6.0%", "desc": "血糖", "values": {"2026-06-18": "6.4", "2026-03-25": "6.7", "2025-12-17": "6.4"}}, {"id": "item_71", "name": "eGFR(CKD-EPI)", "category": "腎功能與電解質", "ref": ">=90 mL/min/1.73m² (正常 >=60)", "desc": "依 CKD-EPI 公式推估之腎絲球過濾率，評估腎臟過濾功能（正常建議 ≧60 mL/min/1.73m²）。", "values": {"2026-08-28": "119.31", "2026-08-27": "117.13", "2026-08-11": "120.72", "2026-06-18": "116.72", "2026-03-25": "116.3", "2026-03-05": "120.7"}}, {"id": "item_72", "name": "eGFR(MDRD)", "category": "腎功能與電解質", "ref": ">=90 mL/min/1.73m² (正常 >=60)", "desc": "依 MDRD 公式推估之腎絲球過濾率，評估腎臟過濾功能（正常建議 ≧60 mL/min/1.73m²）。", "values": {"2026-08-28": "115", "2026-08-27": "105.3", "2026-08-11": "114.44", "2026-06-18": "97.39", "2026-03-25": "95.8", "2026-03-05": "114.4"}}, {"id": "item_73", "name": "CRP", "category": "肝功能與發炎指標", "ref": "<0.5 mg/dL", "desc": "C-反應蛋白，急性發炎、細菌感染或組織受損時會快速升高。", "values": {"2026-08-11": "0.15", "2026-03-05": "0.12"}}, {"id": "item_74", "name": "LDL-C", "category": "血糖與血脂代謝", "ref": "<130", "desc": "膽固醇", "values": {"2026-06-18": "86"}}, {"id": "item_75", "name": "T-CHO", "category": "血糖與血脂代謝", "ref": "<200", "desc": "總膽固醇", "values": {"2026-06-18": "163"}}, {"id": "item_76", "name": "TG", "category": "血糖與血脂代謝", "ref": "<150 mg/dL", "desc": "三酸甘油酯，血脂指標之一，過高與飲食油脂、糖分攝取或代謝症候群相關。", "values": {"2026-06-18": "71"}}], "eduNotes": [{"title": "一、白血球（WBC）：正常數值 男3.59-9.64（103/μl）、女3.04-8.54（103/μl）", "body": "白血球數過高的可能原因包括：發炎、白血病、腫瘤；白血球數過低的可能原因包括：病毒感染、再生不良性貧血、肝硬化、藥物副作用。"}, {"title": "二、紅血球（RBC）：正常數值 男4.0-5.52（106/μl）、女3.78-4.99（106/μl）", "body": "紅血球可將氧氣帶到身體各部位，並帶走二氧化碳。紅血球數過多的可能原因包括：燒燙傷、脫水、紅血球增多症、激烈運動；紅血球數過少的可能原因包括：缺鐵性貧血、再生不良性貧血、受傷出血、懷孕、白血病等。"}, {"title": "三、血紅素（HB）：正常數值 男13.2-17.2（g/dl）、女10.8-14.9（g/dl）", "body": "血色素在紅血球內負責攜帶氧氣，以運送到身體各處，血紅素過多的可能原因包括：燒燙傷、脫水、紅血球增多症；血紅素數過少的可能原因包括：貧血、受傷出血、胃疾病、懷孕、貧血、白血病、營養不良等。"}, {"title": "四、血球容積（HCT）：正常數值 男39.6~51.5℅、女34.8~46.3℅", "body": "指紅血球在全血中所占的比例，數值與年齡、性別有所差異，過高的可能原因包括：燒燙傷、脫水、紅血球增多症、激烈運動；過低的可能原因包括：懷孕、貧血、白血病、蠶豆症、再生不良性貧血等。"}, {"title": "五、平均紅血球容積（MCV）：正常數值 男85.6-102.5 fl、女85.0-101.0 fl", "body": "代表紅血球平均體積，數值過高的可能原因包括：缺乏維他命B12或葉酸、巨紅血球症、口服避孕藥、胃腸吸收差、肝病、藥物、血糖過高、停經婦女、老人；數值過低的可能原因包括：小紅血球症、地中海型貧血、缺鐵性貧血、鉛中毒、慢性疾病等。"}, {"title": "六、平均紅血球血紅素（MCH）：正常數值 27-35 pg", "body": "測定紅血球中血紅素平均含量，數值過高的可能原因包括：缺乏維他命B12或葉酸、巨紅血球症、口服避孕藥、胃腸吸收差、肝病、藥物、惡性貧血、血糖過高、停經婦女、老人；數值過低的可能原因包括：地中海型貧血、缺鐵性貧血等。"}, {"title": "七、平均紅血球血紅素濃度（MCHC）：正常數值 28.0-36.5 g/dl", "body": "血液中平均紅血球血紅素濃度，數值過高的可能原因包括：遺傳性球狀紅血球病；數值過低的可能原因包括：地中海型貧血、缺鐵性貧血等。"}, {"title": "八、血小板（PLT=PLATELET）：正常數值 男148-339（103/μl）、女150-361（103/μl）", "body": "數值過高的可能原因包括：白血病、惡性貧血、骨髓功能亢進、急性感染、紅血球增多症、慢性骨髓性白血病、骨髓纖維化、脾臟切除、急性出血、溶血、中毒、傳染病等；數值過低的可能原因包括：出血傾向、凝血情形不良之再生不良性貧血、長期慢性出血（例如：痔瘡）、骨髓不良症、紅斑性狼瘡（SLE）、輸血後、瀰漫性血管內凝血（DIC）、脾腫大、血友病、自體免疫疾病、化療引起、病毒感染等。"}, {"title": "九、血液抹片檢查（DC）", "body": "利用顯微高倍鏡觀察血液抹片上，各種白血球分布比例，可輔助醫生作正確的診斷。"}, {"title": "十、嗜中性白血球（NEUTROPHIL）：正常數值 55-75℅", "body": "數值過高的可能原因包括：嚴重細菌感染、組織發炎、發炎病，組織壞死、白血病、代謝障礙；數值過低的可能原因包括：嚴重感染疫病、Vit B12 或葉酸缺乏症、再生不良性貧血、敗血症、病毒感染、肝硬化、化療藥物骨髓抑制、甲狀腺低下、白血病等。"}, {"title": "十一、淋巴球（LYMPHOCYTE）正常數值 20-35℅", "body": "數值過高的可能原因包括：病毒感染、感染、傳染性單核性增多症、過敏發炎、結核菌、白日咳、白血病等；數值過低的可能原因包括：再生不良性貧血、免疫不全症候群、嚴重虛弱之疾病（例如：腎臟衰竭）等。"}]};
+
+const STORAGE_KEY = 'personal_lab_tracker_v2';
+let appState = null;
+let ocrRows = [];
+let trendChartInstance = null;
+
+// Common hospital report aliases -> canonical item name in table
+const ITEM_ALIASES = {
+  'hemoglobin': 'HB', 'hgb': 'HB', 'hb': 'HB', '血紅素': 'HB', '血色素': 'HB',
+  'hematocrit': 'HCT', 'hct': 'HCT', '血比容': 'HCT', '血球容積': 'HCT',
+  'rbc': 'RBC', '紅血球': 'RBC',
+  'wbc': 'WBC', '白血球': 'WBC',
+  'platelet': 'PLT', 'platelets': 'PLT', 'plt': 'PLT', '血小板': 'PLT',
+  'mcv': 'MCV', '平均紅血球體積': 'MCV',
+  'mch': 'MCH', '平均紅血球血紅素': 'MCH',
+  'mchc': 'MCHC', '平均紅血球血紅素濃度': 'MCHC',
+  'rdw': 'RDW-CV', 'rdw-cv': 'RDW-CV',
+  'esr': 'ESR 1Hr.', 'esr 1hr': 'ESR 1Hr.', 'esr 1hr.': 'ESR 1Hr.', '紅血球沉降速率': 'ESR 1Hr.',
+  'neut': 'Seg', 'neutrophil': 'Seg', 'seg': 'Seg', 'segment': 'Seg', '中性白血球': 'Seg', '嗜中性白血球': 'Seg',
+  'lym': 'Lym.', 'lym.': 'Lym.', 'lymph': 'Lym.', 'lymphocyte': 'Lym.', '淋巴球': 'Lym.',
+  'mono': 'Mono', 'monocyte': 'Mono', '單核球': 'Mono',
+  'eos': 'Eos', 'eosinophil': 'Eos', '嗜酸性白血球': 'Eos',
+  'baso': 'Baso', 'basophil': 'Baso', '嗜鹼性白血球': 'Baso',
+  'band': 'Band', 'blast': 'Blast', 'meta': 'Meta', 'myelo': 'Myelo', 'normobl': 'Normobl',
+  'plasmacell': 'PlasmaCell', 'promyl': 'Promyl.', 'promyl.': 'Promyl.', 'aty.lym': 'Aty.Lym',
+  'cre': 'CRE', 'creatinine': 'CRE', '肌酸酐': 'CRE',
+  'egfr': 'eGFR', 'egfr(ckd-epi)': 'eGFR(CKD-EPI)', 'egfr(mdrd)': 'eGFR(MDRD)',
+  'alt': 'ALT', 'gpt': 'ALT', 'alt/gpt': 'ALT', 'sgpt': 'ALT',
+  'alb': 'Alb', 'albumin': 'Alb', '白蛋白': 'Alb',
+  'hscrp': 'hsCRP', 'hs-crp': 'hsCRP', 'crp': 'CRP',
+  'd-dimer': 'D-dimer', 'ddimer': 'D-dimer',
+  'pt': 'PT', 'aptt': 'aPTT', 'pt inr': 'PT INR', 'inr': 'PT INR',
+  'hba1c': 'HbA1c', 'a1c': 'HbA1c', '糖化血色素': 'HbA1c',
+  'ldl': 'LDL-C', 'ldl-c': 'LDL-C', '低密度膽固醇': 'LDL-C',
+  't-cho': 'T-CHO', 'chol': 'T-CHO', 'cholesterol': 'T-CHO', '總膽固醇': 'T-CHO',
+  'tg': 'TG', 'triglyceride': 'TG', '三酸甘油酯': 'TG',
+  'free t4': 'Free T4', 'ft4': 'Free T4',
+  'hstsh': 'hsTSH', 'tsh': 'hsTSH',
+  'c3': 'C3 Quantitation', 'c3 quantitation': 'C3 Quantitation',
+  'c4': 'C4 Quantitation', 'c4 quantitation': 'C4 Quantitation',
+  'igm': 'IgM', 'iga': 'IgA', 'igg': 'IgG',
+  'ra factor': 'RA Factor', 'rf': 'RA Factor',
+  'anti-hcv': 'Anti-HCV Ab', 'anti-hcv ab': 'Anti-HCV Ab',
+  'anti-hbc': 'Anti-HBc', 'anti-hbs': 'Anti-HBs', 'hbsag': 'HBsAg',
+  'ana': 'Anti-Nuclear Antibody', 'anti-nuclear antibody': 'Anti-Nuclear Antibody',
+  'k': 'Ｋ', 'ｋ': 'Ｋ', 'potassium': 'Ｋ', '血鉀': 'Ｋ',
+  'na': 'Na', 'sodium': 'Na', '血鈉': 'Na',
+  'nt-probnp': 'NT-pro BNP', 'nt-pro bnp': 'NT-pro BNP',
+  'procalcitonin': 'Procalcitonin', 'pct': 'Procalcitonin'
+};
+
+// ============================================================
+// 2. INITIALIZATION & PERSISTENCE
+// ============================================================
+function initApp() {
+  if (window.location.protocol === 'file:') {
+    document.getElementById('envBanner').style.display = 'block';
+  }
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      appState = JSON.parse(saved);
+    }
+  } catch (e) {
+    console.warn('localStorage read failed:', e);
+  }
+
+  if (!appState || !appState.items || !appState.dates) {
+    appState = JSON.parse(JSON.stringify(INITIAL_DATA));
+    appState.gender = 'F';
+  }
+  if (!appState.gender) appState.gender = 'F';
+
+  document.getElementById('refGenderSelect').value = appState.gender;
+  document.getElementById('ocrReportDate').value = new Date().toISOString().slice(0, 10);
+
+  if (localStorage.getItem('health_tracker_dark') === '1') {
+    document.body.classList.add('dark');
+  }
+
+  populateCategoryFilter();
+  populateTrendSelect();
+  renderAll();
+  setupDragAndPaste();
+}
+
+function saveState(msg) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    const now = new Date();
+    const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    document.getElementById('saveStatus').textContent = `● 已即時儲存 (${t})`;
+  } catch (e) {
+    document.getElementById('saveStatus').textContent = '⚠ 瀏覽器儲存空間受限，請使用下載備份';
+  }
+  if (msg) showToast(msg);
+}
+
+function showToast(text) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('health_tracker_dark', document.body.classList.contains('dark') ? '1' : '0');
+  if (document.getElementById('trendsTab').classList.contains('active')) {
+    renderTrendChart();
+  }
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+  if (tabId === 'trendsTab') renderTrendChart();
+  if (tabId === 'guideTab') renderGuideTab();
+}
+
+function onGenderChange() {
+  appState.gender = document.getElementById('refGenderSelect').value;
+  saveState('已切換標準值判讀性別');
+  renderAll();
+}
+
+// ============================================================
+// 3. REFERENCE RANGE PARSER & EVALUATION ENGINE
+// ============================================================
+function parseReferenceRange(refStr, gender = 'F') {
+  if (!refStr) return null;
+  const s = String(refStr).trim();
+  if (!s || s === '無參考值') return null;
+
+  // Special case for hsCRP: "< 1 (評估感染...)"
+  if (s.includes('評估感染') && s.includes('<')) {
+    return { type: 'lt', max: 1.0 };
+  }
+
+  // Gender-specific extraction
+  let targetLine = s;
+  if (s.includes('女：') || s.includes('男：')) {
+    const lines = s.split(/\n|；|;/);
+    const prefix = gender === 'F' ? '女：' : '男：';
+    const found = lines.find(l => l.trim().startsWith(prefix));
+    if (found) targetLine = found.replace(prefix, '').trim();
+  }
+
+  // Match range: e.g. 11.0~15.2 or 150-378
+  const rangeMatch = targetLine.match(/(\d+(?:\.\d+)?)\s*[~～\-－]\s*(\d+(?:\.\d+)?)/);
+  if (rangeMatch) {
+    return { type: 'range', min: parseFloat(rangeMatch[1]), max: parseFloat(rangeMatch[2]) };
+  }
+
+  // Match <= or ≦
+  const lteMatch = targetLine.match(/(?:<=|≦)\s*(\d+(?:\.\d+)?)/);
+  if (lteMatch) {
+    return { type: 'lte', max: parseFloat(lteMatch[1]) };
+  }
+
+  // Match < or ＜
+  const ltMatch = targetLine.match(/(?:<|＜)\s*(\d+(?:\.\d+)?)/);
+  if (ltMatch) {
+    return { type: 'lt', max: parseFloat(ltMatch[1]) };
+  }
+
+  // Match >= or ≧
+  const gteMatch = targetLine.match(/(?:>=|≧)\s*(\d+(?:\.\d+)?)/);
+  if (gteMatch) {
+    return { type: 'gte', min: parseFloat(gteMatch[1]) };
+  }
+
+  // Match > or ＞
+  const gtMatch = targetLine.match(/(?:>|＞)\s*(\d+(?:\.\d+)?)/);
+  if (gtMatch) {
+    return { type: 'gt', min: parseFloat(gtMatch[1]) };
+  }
+
+  return null;
+}
+
+function evaluateValue(rawVal, refStr, gender = 'F') {
+  if (rawVal === undefined || rawVal === null || String(rawVal).trim() === '') return 'empty';
+  const s = String(rawVal).trim();
+  if (s === '-' || s.toLowerCase().startsWith('negative') || s.toLowerCase().startsWith('normal') || s.toLowerCase().includes('no rowth') || s.toLowerCase().includes('no growth') || s === 'auto dc') {
+    return 'normal';
+  }
+
+  // Qualitative positive checks
+  if (s.includes('+') || s.toLowerCase().startsWith('positive') || s.includes('Streptococcus') || s.includes('bacillus') || s.includes('coccus')) {
+    return 'high';
+  }
+
+  // Handle "<0.19" or "<0.03" numeric strings
+  if (s.startsWith('<')) {
+    return 'normal';
+  }
+
+  const num = parseFloat(s.replace(/,/g, ''));
+  if (isNaN(num)) return 'normal';
+
+  const rule = parseReferenceRange(refStr, gender);
+  if (!rule) return 'normal';
+
+  if (rule.type === 'range') {
+    if (num < rule.min) return 'low';
+    if (num > rule.max) return 'high';
+    return 'normal';
+  }
+  if (rule.type === 'lte' && num > rule.max) return 'high';
+  if (rule.type === 'lt' && num >= rule.max) return 'high';
+  if (rule.type === 'gte' && num < rule.min) return 'low';
+  if (rule.type === 'gt' && num <= rule.min) return 'low';
+
+  return 'normal';
+}
+
+// ============================================================
+// 4. RENDER SUMMARY KPIs & MATRIX TABLE
+// ============================================================
+function renderAll() {
+  // Sort dates descending (newest first)
+  appState.dates.sort((a, b) => b.localeCompare(a));
+  renderKPIs();
+  renderTable();
+  populateTrendSelect();
+}
+
+function renderKPIs() {
+  const dates = appState.dates;
+  const items = appState.items;
+  document.getElementById('kpiTotalDates').textContent = `${dates.length} 次`;
+  document.getElementById('kpiTotalItems').textContent = `${items.length} 項`;
+
+  if (dates.length > 0) {
+    const newest = dates[0];
+    const oldest = dates[dates.length - 1];
+    document.getElementById('kpiDateRange').textContent = `${oldest} ～ ${newest}`;
+    document.getElementById('kpiLatestDate').textContent = newest;
+
+    let count = 0;
+    let abnormals = [];
+    items.forEach(it => {
+      const v = it.values[newest];
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        count++;
+        const st = evaluateValue(v, it.ref, appState.gender);
+        if (st === 'high') abnormals.push(`${it.name} (${v}↑)`);
+        if (st === 'low') abnormals.push(`${it.name} (${v}↓)`);
+      }
+    });
+    document.getElementById('kpiLatestCount').textContent = `本次共登錄 ${count} 項數據`;
+    document.getElementById('kpiAbnormalCount').textContent = `${abnormals.length} 項`;
+    document.getElementById('kpiAbnormalList').textContent = abnormals.length > 0 ? abnormals.slice(0, 4).join('、') + (abnormals.length > 4 ? '...' : '') : '數值皆在參考範圍內';
+  }
+}
+
+function populateCategoryFilter() {
+  const sel = document.getElementById('categoryFilter');
+  const cats = [...new Set(appState.items.map(i => i.category || '其他檢驗'))];
+  sel.innerHTML = '<option value="ALL">全部檢驗類別 (' + appState.items.length + ')</option>';
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    sel.appendChild(opt);
+  });
+}
+
+function renderTable() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  const onlyAbn = document.getElementById('onlyAbnormalChk').checked;
+  const hideEmpty = document.getElementById('hideEmptyRowsChk').checked;
+
+  // Render Thead
+  const thead = document.getElementById('recordsThead');
+  let thHtml = `<tr>
+    <th class="col-item">檢驗項目</th>
+    <th class="col-ref">標準參考值</th>`;
+  appState.dates.forEach(d => {
+    thHtml += `<th>
+      <div class="date-th-box">
+        <button class="date-label-btn" onclick="openEditDateModal('${d}')" title="點擊修改此檢驗日期">${d}</button>
+      </div>
+    </th>`;
+  });
+  thHtml += `<th class="col-desc">臨床意義與補充說明</th></tr>`;
+  thead.innerHTML = thHtml;
+
+  // Render Tbody
+  const tbody = document.getElementById('recordsTbody');
+  let rowsHtml = '';
+
+  appState.items.forEach(item => {
+    if (cat !== 'ALL' && (item.category || '其他檢驗') !== cat) return;
+    if (query) {
+      const hay = `${item.name} ${item.category} ${item.ref} ${item.desc}`.toLowerCase();
+      if (!hay.includes(query)) return;
+    }
+
+    const vals = appState.dates.map(d => item.values[d]);
+    const hasAnyValue = vals.some(v => v !== undefined && v !== null && String(v).trim() !== '');
+    if (hideEmpty && !hasAnyValue) return;
+
+    let rowHasAbn = false;
+    let cellsHtml = '';
+
+    appState.dates.forEach(d => {
+      const v = item.values[d];
+      const st = evaluateValue(v, item.ref, appState.gender);
+      if (st === 'high' || st === 'low') rowHasAbn = true;
+
+      let cls = 'cell-val';
+      let display = '<span class="cell-empty">—</span>';
+      if (st === 'high') {
+        cls += ' cell-high';
+        display = `${escapeHtml(v)}<span class="cell-flag">↑</span>`;
+      } else if (st === 'low') {
+        cls += ' cell-low';
+        display = `${escapeHtml(v)}<span class="cell-flag">↓</span>`;
+      } else if (st !== 'empty') {
+        display = escapeHtml(v);
+      }
+
+      cellsHtml += `<td class="${cls}" onclick="openEditCellModal('${item.id}', '${d}')" title="點擊編輯 ${item.name} (${d})">${display}</td>`;
+    });
+
+    if (onlyAbn && !rowHasAbn) return;
+
+    rowsHtml += `<tr>
+      <td class="col-item">
+        <div>${escapeHtml(item.name)}</div>
+        <div class="cat-tag">${escapeHtml(item.category || '其他檢驗')}</div>
+      </td>
+      <td class="col-ref" style="cursor:pointer;" onclick="openEditItemMetaModal('${item.id}')" title="點擊編輯標準值與說明">${escapeHtml(item.ref || '未設定')}</td>
+      ${cellsHtml}
+      <td class="col-desc" style="cursor:pointer;" onclick="openEditItemMetaModal('${item.id}')" title="點擊編輯標準值與說明">${escapeHtml(item.desc || '點擊補充說明...')}</td>
+    </tr>`;
+  });
+
+  if (!rowsHtml) {
+    rowsHtml = `<tr><td colspan="${appState.dates.length + 3}" style="text-align:center;padding:30px;color:var(--text-light);">找不到符合篩選條件的檢驗項目</td></tr>`;
+  }
+  tbody.innerHTML = rowsHtml;
+}
+
+function escapeHtml(str) {
+  if (str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ============================================================
+// 5. CELL, DATE, AND ITEM EDITING MODALS
+// ============================================================
+function openEditCellModal(itemId, dateStr) {
+  const item = appState.items.find(i => i.id === itemId);
+  if (!item) return;
+  const currVal = item.values[dateStr] !== undefined ? item.values[dateStr] : '';
+
+  document.getElementById('editModalTitle').textContent = `編輯數值：${item.name}（${dateStr}）`;
+  document.getElementById('editModalBody').innerHTML = `
+    <div class="form-group">
+      <label>標準參考值</label>
+      <div class="kb-ref">${escapeHtml(item.ref || '無參考值')}</div>
+    </div>
+    <div class="form-group">
+      <label>檢驗數值 / 結果（留空代表清除該次紀錄）</label>
+      <input type="text" id="modalCellValInput" class="input" value="${escapeHtml(currVal)}" placeholder="輸入數值或陰性/陽性結果" autofocus />
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(item.desc || '')}</div>
+  `;
+
+  document.getElementById('editModalSaveBtn').onclick = () => {
+    const nv = document.getElementById('modalCellValInput').value.trim();
+    if (nv === '') {
+      delete item.values[dateStr];
+    } else {
+      item.values[dateStr] = nv;
+    }
+    closeModal('editModalBackdrop');
+    renderAll();
+    saveState(`已更新 ${item.name} (${dateStr})`);
+  };
+
+  openModal('editModalBackdrop');
+  setTimeout(() => document.getElementById('modalCellValInput')?.focus(), 60);
+}
+
+function openEditDateModal(oldDate) {
+  document.getElementById('editModalTitle').textContent = `修改檢驗日期：${oldDate}`;
+  document.getElementById('editModalBody').innerHTML = `
+    <div class="form-group">
+      <label>新的檢驗日期</label>
+      <input type="date" id="modalEditDateInput" class="input" value="${oldDate}" />
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-danger btn-sm" onclick="deleteDateColumn('${oldDate}')">🗑️ 刪除此日期整欄紀錄</button>
+    </div>
+  `;
+
+  document.getElementById('editModalSaveBtn').onclick = () => {
+    const newDate = document.getElementById('modalEditDateInput').value;
+    if (!newDate) return;
+    if (newDate !== oldDate) {
+      if (appState.dates.includes(newDate)) {
+        // Merge values into existing date
+        appState.items.forEach(it => {
+          if (it.values[oldDate] !== undefined) {
+            it.values[newDate] = it.values[oldDate];
+            delete it.values[oldDate];
+          }
+        });
+        appState.dates = appState.dates.filter(d => d !== oldDate);
+      } else {
+        const idx = appState.dates.indexOf(oldDate);
+        if (idx !== -1) appState.dates[idx] = newDate;
+        appState.items.forEach(it => {
+          if (it.values[oldDate] !== undefined) {
+            it.values[newDate] = it.values[oldDate];
+            delete it.values[oldDate];
+          }
+        });
+      }
+    }
+    closeModal('editModalBackdrop');
+    renderAll();
+    saveState(`已更新檢驗日期為 ${newDate}`);
+  };
+
+  openModal('editModalBackdrop');
+}
+
+function deleteDateColumn(dateStr) {
+  if (!confirm(`確定要刪除「${dateStr}」的所有檢驗數值嗎？`)) return;
+  appState.dates = appState.dates.filter(d => d !== dateStr);
+  appState.items.forEach(it => delete it.values[dateStr]);
+  closeModal('editModalBackdrop');
+  renderAll();
+  saveState(`已刪除 ${dateStr} 紀錄`);
+}
+
+function openEditItemMetaModal(itemId) {
+  const item = appState.items.find(i => i.id === itemId);
+  if (!item) return;
+
+  document.getElementById('editModalTitle').textContent = `編輯項目資訊：${item.name}`;
+  document.getElementById('editModalBody').innerHTML = `
+    <div class="form-group">
+      <label>項目名稱</label>
+      <input type="text" id="modalMetaName" class="input" value="${escapeHtml(item.name)}" />
+    </div>
+    <div class="form-group">
+      <label>分類</label>
+      <input type="text" id="modalMetaCat" class="input" value="${escapeHtml(item.category || '')}" />
+    </div>
+    <div class="form-group">
+      <label>標準參考值</label>
+      <textarea id="modalMetaRef" class="input">${escapeHtml(item.ref || '')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>臨床意義與補充說明</label>
+      <textarea id="modalMetaDesc" class="input">${escapeHtml(item.desc || '')}</textarea>
+    </div>
+  `;
+
+  document.getElementById('editModalSaveBtn').onclick = () => {
+    const newName = document.getElementById('modalMetaName').value.trim();
+    if (newName) item.name = newName;
+    item.category = document.getElementById('modalMetaCat').value.trim() || '其他檢驗';
+    item.ref = document.getElementById('modalMetaRef').value.trim();
+    item.desc = document.getElementById('modalMetaDesc').value.trim();
+    closeModal('editModalBackdrop');
+    populateCategoryFilter();
+    renderAll();
+    if (document.getElementById('guideTab').classList.contains('active')) renderGuideTab();
+    saveState(`已更新 ${item.name} 參考資訊`);
+  };
+
+  openModal('editModalBackdrop');
+}
+
+function openAddDateModal() {
+  document.getElementById('newDateInput').value = new Date().toISOString().slice(0, 10);
+  openModal('addDateModalBackdrop');
+}
+
+function confirmAddDate() {
+  const d = document.getElementById('newDateInput').value;
+  if (!d) return alert('請選擇有效日期');
+  if (!appState.dates.includes(d)) {
+    appState.dates.unshift(d);
+  }
+  closeModal('addDateModalBackdrop');
+  renderAll();
+  saveState(`已新增檢驗日期 ${d}`);
+}
+
+function openAddItemModal() {
+  document.getElementById('newItemName').value = '';
+  document.getElementById('newItemRef').value = '';
+  document.getElementById('newItemDesc').value = '';
+  openModal('addItemModalBackdrop');
+}
+
+function confirmAddItem() {
+  const name = document.getElementById('newItemName').value.trim();
+  if (!name) return alert('請輸入檢驗項目名稱');
+  const cat = document.getElementById('newItemCat').value;
+  const ref = document.getElementById('newItemRef').value.trim();
+  const desc = document.getElementById('newItemDesc').value.trim();
+
+  const existing = findMatchingItem(name);
+  if (existing) {
+    if (!confirm(`項目表中已有相似項目「${existing.name}」，確定仍要新增獨立項目「${name}」嗎？`)) return;
+  }
+
+  appState.items.push({
+    id: 'item_' + Date.now(),
+    name,
+    category: cat,
+    ref,
+    desc,
+    values: {}
+  });
+
+  closeModal('addItemModalBackdrop');
+  populateCategoryFilter();
+  renderAll();
+  saveState(`已新增項目「${name}」至項目表`);
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ============================================================
+// 6. IMAGE UPLOAD & CLIENT-SIDE OCR RECOGNITION ENGINE
+// ============================================================
+function setupDragAndPaste() {
+  const dz = document.getElementById('dropzone');
+  dz.addEventListener('dragover', e => {
+    e.preventDefault();
+    dz.classList.add('dragover');
+  });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleImageFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  window.addEventListener('paste', e => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let it of items) {
+      if (it.type.startsWith('image/')) {
+        switchTab('ocrTab');
+        handleImageFile(it.getAsFile());
+        break;
+      }
+    }
+  });
+}
+
+function preprocessImageForOCR(imgEl) {
+  const canvas = document.createElement('canvas');
+  const scale = imgEl.naturalWidth < 1400 ? 1.8 : 1.2;
+  canvas.width = Math.round(imgEl.naturalWidth * scale);
+  canvas.height = Math.round(imgEl.naturalHeight * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+
+  // Convert to high-contrast grayscale to improve lab report table OCR accuracy
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+    const contrast = ((gray - 128) * 1.35) + 128;
+    const clamped = Math.max(0, Math.min(255, contrast));
+    d[i] = d[i+1] = d[i+2] = clamped;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+async function handleImageFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const previewWrap = document.getElementById('previewImgWrap');
+    const previewImg = document.getElementById('previewImg');
+    previewImg.src = ev.target.result;
+    previewWrap.style.display = 'block';
+
+    previewImg.onload = async () => {
+      const progWrap = document.getElementById('ocrProgressWrap');
+      const progFill = document.getElementById('ocrProgressFill');
+      const statusText = document.getElementById('ocrStatusText');
+
+      progWrap.style.display = 'block';
+      progFill.style.width = '10%';
+      statusText.textContent = '⏳ 正在最佳化影像並載入繁中/英文 OCR 辨識引擎...';
+
+      try {
+        if (typeof Tesseract === 'undefined') {
+          throw new Error('OCR 引擎尚未載入，請確認網路連線或直接貼上報告文字');
+        }
+        const processedDataUrl = preprocessImageForOCR(previewImg);
+        const result = await Tesseract.recognize(processedDataUrl, 'eng+chi_tra', {
+          logger: m => {
+            if (m.status === 'recognizing text') {
+              const pct = Math.round((m.progress || 0) * 100);
+              progFill.style.width = `${Math.max(15, pct)}%`;
+              statusText.textContent = `🔍 文字辨識中... ${pct}%`;
+            }
+          }
+        });
+
+        progFill.style.width = '100%';
+        const text = result.data.text || '';
+        document.getElementById('ocrRawText').value = text;
+        statusText.textContent = '✅ 圖片文字辨識完成！請核對下方擷取的檢驗日期與項目數值：';
+        parseOcrTextToRows();
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = `⚠️ 辨識遇到問題：${err.message}（您可手動於下方貼上文字或新增項目）`;
+      }
+    };
+  };
+  reader.readAsDataURL(file);
+}
+
+function findMatchingItem(rawName) {
+  const clean = rawName.trim().toLowerCase().replace(/[：:()（）]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return null;
+
+  // 1. Direct alias lookup
+  if (ITEM_ALIASES[clean]) {
+    const canon = ITEM_ALIASES[clean];
+    const found = appState.items.find(i => i.name.toLowerCase() === canon.toLowerCase());
+    if (found) return found;
+  }
+
+  // 2. Exact match with item name
+  const exact = appState.items.find(i => i.name.toLowerCase() === clean);
+  if (exact) return exact;
+
+  // 3. Token match against known aliases or item names
+  for (const [alias, canon] of Object.entries(ITEM_ALIASES)) {
+    if (alias.length >= 2 && (clean === alias || clean.startsWith(alias + ' ') || clean.endsWith(' ' + alias))) {
+      const found = appState.items.find(i => i.name.toLowerCase() === canon.toLowerCase());
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
+function detectDateFromText(text) {
+  // Look for Gregorian date YYYY/MM/DD or YYYY-MM-DD or YYYY.MM.DD
+  const greg = text.match(/(20\d{2})[\/\-\.](0?[1-9]|1[0-2])[\/\-\.](0?[1-9]|[12]\d|3[01])/);
+  if (greg) {
+    return `${greg[1]}-${greg[2].padStart(2,'0')}-${greg[3].padStart(2,'0')}`;
+  }
+  // Look for ROC year e.g. 115/08/28 or 115.08.28 or 115-08-28
+  const roc = text.match(/\b(1[01]\d)[\/\-\.](0?[1-9]|1[0-2])[\/\-\.](0?[1-9]|[12]\d|3[01])\b/);
+  if (roc) {
+    const year = parseInt(roc[1], 10) + 1911;
+    return `${year}-${roc[2].padStart(2,'0')}-${roc[3].padStart(2,'0')}`;
+  }
+  return null;
+}
+
+function parseOcrTextToRows() {
+  const text = document.getElementById('ocrRawText').value;
+  if (!text.trim()) return;
+
+  const detectedDate = detectDateFromText(text);
+  if (detectedDate) {
+    document.getElementById('ocrReportDate').value = detectedDate;
+    showToast(`已自動偵測報告日期：${detectedDate}`);
+  }
+
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const parsed = [];
+  const seenNames = new Set();
+
+  // Regex for typical lab report line: <Item Name/Code> <Value> [Unit/Ref]
+  const linePattern = /^([A-Za-z\u4e00-\u9fa5][A-Za-z0-9\u4e00-\u9fa5\.\-\/\(\)\+\s]{1,28}?)\s+([<>≤≥]?\s*\d+(?:\.\d+)?|Negative|Positive|陰性|陽性|[\+\-]{1,3})\b/i;
+
+  lines.forEach(line => {
+    // Skip header/noise lines
+    if (/^(檢驗|項目|結果|參考值|單位|病歷|姓名|性別|年齡|日期|頁次|Page|Item|Result|Ref)/i.test(line)) return;
+
+    const m = line.match(linePattern);
+    if (m) {
+      let rawName = m[1].trim().replace(/[\.\:：]+$/, '').trim();
+      let rawVal = m[2].replace(/\s+/g, '').trim();
+
+      // Filter out pure numbers or obvious date fragments
+      if (/^\d+$/.test(rawName) || rawName.length < 2) return;
+      if (/^20\d{2}$/.test(rawVal)) return;
+
+      const matched = findMatchingItem(rawName);
+      const key = matched ? matched.name : rawName.toLowerCase();
+      if (seenNames.has(key)) return;
+      seenNames.add(key);
+
+      // Try extracting reference range from rest of line if new item
+      const rest = line.slice(m[0].length).trim();
+      const refGuess = rest.match(/(\d+(?:\.\d+)?\s*[~～\-]\s*\d+(?:\.\d+)?|[<>≤≥]\s*\d+(?:\.\d+)?)/);
+
+      parsed.push({
+        checked: true,
+        rawName: matched ? matched.name : rawName,
+        value: rawVal,
+        matchedItemId: matched ? matched.id : null,
+        ref: matched ? matched.ref : (refGuess ? refGuess[1] : ''),
+        category: matched ? matched.category : '其他檢驗'
+      });
+    }
+  });
+
+  ocrRows = parsed;
+  renderOcrTable();
+}
+
+function addManualOcrRow() {
+  ocrRows.push({
+    checked: true,
+    rawName: '',
+    value: '',
+    matchedItemId: null,
+    ref: '',
+    category: '其他檢驗'
+  });
+  renderOcrTable();
+}
+
+function renderOcrTable() {
+  const tbody = document.getElementById('ocrParsedTbody');
+  if (ocrRows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:24px;">未自動偵測到項目格式，請點上方「手動新增一列項目」或檢查辨識文字。</td></tr>`;
+    return;
+  }
+
+  let html = '';
+  ocrRows.forEach((row, idx) => {
+    const matched = row.matchedItemId ? appState.items.find(i => i.id === row.matchedItemId) : findMatchingItem(row.rawName);
+    if (matched) {
+      row.matchedItemId = matched.id;
+      if (!row.ref) row.ref = matched.ref;
+    } else {
+      row.matchedItemId = null;
+    }
+
+    const statusBadge = matched
+      ? `<span class="badge-match">✓ 已對應：${escapeHtml(matched.name)}</span>`
+      : `<span class="badge-new">🆕 將新增至項目表</span>`;
+
+    html += `<tr>
+      <td><input type="checkbox" ${row.checked ? 'checked' : ''} onchange="ocrRows[${idx}].checked = this.checked" /></td>
+      <td>
+        <input type="text" class="input" style="width:140px;padding:5px 8px;" value="${escapeHtml(row.rawName)}"
+          placeholder="項目名稱" onchange="onOcrNameChange(${idx}, this.value)" />
+      </td>
+      <td>
+        <input type="text" class="input" style="width:95px;padding:5px 8px;font-weight:700;" value="${escapeHtml(row.value)}"
+          placeholder="數值" onchange="ocrRows[${idx}].value = this.value.trim()" />
+      </td>
+      <td>${statusBadge}</td>
+      <td>
+        <input type="text" class="input" style="width:135px;padding:5px 8px;font-size:12px;" value="${escapeHtml(row.ref)}"
+          placeholder="標準參考值" onchange="ocrRows[${idx}].ref = this.value.trim()" />
+      </td>
+      <td>
+        <button class="btn btn-danger btn-sm" onclick="ocrRows.splice(${idx}, 1); renderOcrTable();">✕</button>
+      </td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function onOcrNameChange(idx, val) {
+  ocrRows[idx].rawName = val.trim();
+  const matched = findMatchingItem(val);
+  ocrRows[idx].matchedItemId = matched ? matched.id : null;
+  if (matched) ocrRows[idx].ref = matched.ref;
+  renderOcrTable();
+}
+
+function toggleAllOcrRows(checked) {
+  ocrRows.forEach(r => r.checked = checked);
+  renderOcrTable();
+}
+
+function commitOcrResults() {
+  const dateStr = document.getElementById('ocrReportDate').value;
+  if (!dateStr) return alert('請先選擇或確認此次檢驗報告日期！');
+
+  const selected = ocrRows.filter(r => r.checked && r.rawName && r.value);
+  if (selected.length === 0) return alert('請至少勾選一筆包含「項目名稱」與「數值」的紀錄！');
+
+  if (!appState.dates.includes(dateStr)) {
+    appState.dates.unshift(dateStr);
+  }
+
+  let updatedCount = 0;
+  let newItemsCount = 0;
+
+  selected.forEach(row => {
+    let target = row.matchedItemId ? appState.items.find(i => i.id === row.matchedItemId) : findMatchingItem(row.rawName);
+    if (!target) {
+      target = {
+        id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: row.rawName,
+        category: row.category || '其他檢驗',
+        ref: row.ref || '',
+        desc: '由圖片文字辨識自動新增之檢驗項目',
+        values: {}
+      };
+      appState.items.push(target);
+      newItemsCount++;
+    } else if (row.ref && !target.ref) {
+      target.ref = row.ref;
+    }
+    target.values[dateStr] = row.value;
+    updatedCount++;
+  });
+
+  populateCategoryFilter();
+  renderAll();
+  saveState(`✅ 已匯入 ${updatedCount} 筆數據（含新增 ${newItemsCount} 項至項目表）`);
+  switchTab('recordsTab');
+}
+
+// ============================================================
+// 7. TREND CHART (Chart.js)
+// ============================================================
+function populateTrendSelect() {
+  const sel = document.getElementById('trendItemSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+
+  appState.items.forEach(it => {
+    const opt = document.createElement('option');
+    opt.value = it.id;
+    opt.textContent = `${it.name} (${it.category || '其他'})`;
+    sel.appendChild(opt);
+  });
+
+  if (prev && appState.items.some(i => i.id === prev)) {
+    sel.value = prev;
+  } else {
+    const hb = appState.items.find(i => i.name === 'HB');
+    if (hb) sel.value = hb.id;
+  }
+}
+
+function renderTrendChart() {
+  const itemId = document.getElementById('trendItemSelect').value;
+  const item = appState.items.find(i => i.id === itemId);
+  if (!item) return;
+
+  document.getElementById('trendTitle').textContent = `${item.name}（${item.category || '其他'}）`;
+  document.getElementById('trendDesc').textContent = item.desc || '尚無臨床說明';
+  document.getElementById('trendRef').textContent = `標準參考值：\n${item.ref || '無參考值'}`;
+
+  // Chronological order (oldest -> newest)
+  const chronoDates = [...appState.dates].reverse();
+  const labels = [];
+  const points = [];
+  const pointColors = [];
+
+  chronoDates.forEach(d => {
+    const raw = item.values[d];
+    if (raw !== undefined && raw !== null && String(raw).trim() !== '') {
+      const num = parseFloat(String(raw).replace(/^[<>≤≥]/, '').replace(/,/g, ''));
+      if (!isNaN(num)) {
+        labels.push(d);
+        points.push(num);
+        const st = evaluateValue(raw, item.ref, appState.gender);
+        pointColors.push(st === 'high' ? '#dc2626' : st === 'low' ? '#2563eb' : '#0d9488');
+      }
+    }
+  });
+
+  const rule = parseReferenceRange(item.ref, appState.gender);
+  const datasets = [
+    {
+      label: item.name,
+      data: points,
+      borderColor: '#0d9488',
+      backgroundColor: 'rgba(13, 148, 136, 0.12)',
+      pointBackgroundColor: pointColors,
+      pointBorderColor: pointColors,
+      pointRadius: 5,
+      pointHoverRadius: 7,
+      tension: 0.25,
+      fill: false
+    }
+  ];
+
+  if (rule && rule.max !== undefined) {
+    datasets.push({
+      label: `上限 (${rule.max})`,
+      data: labels.map(() => rule.max),
+      borderColor: 'rgba(220, 38, 38, 0.55)',
+      borderDash: [6, 4],
+      pointRadius: 0,
+      fill: false
+    });
+  }
+  if (rule && rule.min !== undefined) {
+    datasets.push({
+      label: `下限 (${rule.min})`,
+      data: labels.map(() => rule.min),
+      borderColor: 'rgba(37, 99, 235, 0.55)',
+      borderDash: [6, 4],
+      pointRadius: 0,
+      fill: false
+    });
+  }
+
+  const ctx = document.getElementById('trendChartCanvas').getContext('2d');
+  if (trendChartInstance) trendChartInstance.destroy();
+
+  const isDark = document.body.classList.contains('dark');
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+  const tickColor = isDark ? '#cbd5e1' : '#475569';
+
+  trendChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: tickColor } },
+        tooltip: {
+          callbacks: {
+            afterLabel: (ctx) => {
+              if (ctx.datasetIndex === 0) {
+                const st = evaluateValue(ctx.parsed.y, item.ref, appState.gender);
+                if (st === 'high') return '狀態：↑ 偏高於參考值';
+                if (st === 'low') return '狀態：↓ 偏低於參考值';
+                return '狀態：✓ 正常範圍';
+              }
+              return '';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: tickColor, maxRotation: 45 }, grid: { color: gridColor } },
+        y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+      }
+    }
+  });
+}
+
+// ============================================================
+// 8. SUPPLEMENTARY GUIDE TAB
+// ============================================================
+function renderGuideTab() {
+  const q = document.getElementById('guideSearchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('itemGuideGrid');
+  let html = '';
+
+  appState.items.forEach(it => {
+    const hay = `${it.name} ${it.category} ${it.ref} ${it.desc}`.toLowerCase();
+    if (q && !hay.includes(q)) return;
+
+    html += `<div class="kb-card" style="cursor:pointer;" onclick="openEditItemMetaModal('${it.id}')">
+      <div class="kb-card-top">
+        <div>
+          <strong style="font-size:15px;">${escapeHtml(it.name)}</strong>
+          <div class="cat-tag">${escapeHtml(it.category || '其他檢驗')}</div>
+        </div>
+        <div class="kb-ref">${escapeHtml(it.ref || '無參考值')}</div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:4px;white-space:pre-line;">${escapeHtml(it.desc || '點擊新增臨床解釋')}</div>
+    </div>`;
+  });
+  grid.innerHTML = html || '<div style="color:var(--text-light);">無相符項目</div>';
+
+  const eduGrid = document.getElementById('eduNotesGrid');
+  let eduHtml = '';
+  (appState.eduNotes || []).forEach(n => {
+    if (q && !(`${n.title} ${n.body}`.toLowerCase().includes(q))) return;
+    eduHtml += `<div class="kb-card">
+      <strong style="font-size:14px;color:var(--primary-text);">${escapeHtml(n.title)}</strong>
+      <div style="font-size:13px;color:var(--text-muted);white-space:pre-line;">${escapeHtml(n.body)}</div>
+    </div>`;
+  });
+  eduGrid.innerHTML = eduHtml;
+}
+
+// ============================================================
+// 9. EXPORT & CROSS-DEVICE SYNC (Excel / JSON / Standalone HTML)
+// ============================================================
+function exportExcel() {
+  const header = ['檢驗項目', '類別', ...appState.dates, '標準參考值', '臨床解釋'];
+  const aoa = [header];
+
+  appState.items.forEach(it => {
+    const row = [
+      it.name,
+      it.category || '',
+      ...appState.dates.map(d => it.values[d] !== undefined ? it.values[d] : ''),
+      it.ref || '',
+      it.desc || ''
+    ];
+    aoa.push(row);
+  });
+
+  if (typeof XLSX !== 'undefined') {
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    XLSX.utils.book_append_sheet(wb, ws, '檢驗紀錄');
+
+    const guideAoa = [['項目名稱', '分類', '標準參考值', '臨床解釋']];
+    appState.items.forEach(it => guideAoa.push([it.name, it.category || '', it.ref || '', it.desc || '']));
+    const ws2 = XLSX.utils.aoa_to_sheet(guideAoa);
+    XLSX.utils.book_append_sheet(wb, ws2, '標準值與說明');
+
+    XLSX.writeFile(wb, `個人檢查報告分析紀錄_${new Date().toISOString().slice(0,10)}.xlsx`);
+    showToast('📊 已匯出最新 Excel (.xlsx) 檔案');
+  } else {
+    // CSV fallback
+    const csv = aoa.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    triggerDownload(blob, `個人檢查報告分析紀錄_${new Date().toISOString().slice(0,10)}.csv`);
+    showToast('📊 已匯出 CSV 檔案');
+  }
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+  triggerDownload(blob, `health_records_backup_${new Date().toISOString().slice(0,10)}.json`);
+  showToast('📤 已匯出 JSON 備份檔');
+}
+
+function importJSON(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.dates || !parsed.items) throw new Error('格式不符');
+      appState = parsed;
+      populateCategoryFilter();
+      renderAll();
+      saveState('📥 已成功從備份檔還原最新紀錄！');
+      closeModal('syncModalBackdrop');
+    } catch (err) {
+      alert('JSON 備份檔格式錯誤，無法匯入：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportStandaloneHTML() {
+  // Serialize current HTML and replace INITIAL_DATA with live appState so the downloaded file carries all updates
+  const currentHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const serializedState = JSON.stringify(appState);
+  const updatedHtml = currentHtml.replace(
+    /const INITIAL_DATA = \{[\s\S]*?\};\s*\n\s*const STORAGE_KEY/,
+    `const INITIAL_DATA = ${serializedState};\n\nconst STORAGE_KEY`
+  );
+  const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+  triggerDownload(blob, `index.html`);
+  showToast('💾 已下載含最新紀錄的 index.html（可直接上傳 GitHub Pages）');
+}
+
+function resetToFactoryData() {
+  if (!confirm('確定要清除目前瀏覽器修改，還原為初始匯入的 Excel 紀錄嗎？')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  appState = JSON.parse(JSON.stringify(INITIAL_DATA));
+  appState.gender = 'F';
+  populateCategoryFilter();
+  renderAll();
+  saveState('已還原為初始資料');
+  closeModal('syncModalBackdrop');
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 150);
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
