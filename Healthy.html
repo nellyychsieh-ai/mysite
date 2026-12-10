@@ -15,10 +15,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
-  <!-- SheetJS (Excel .xlsx / .xls 讀寫) -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
-  <!-- PDF.js (檢驗報告 PDF 文字自動解析) -->
-  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
   <script>
     if (typeof tailwind !== 'undefined') tailwind.config = {
       theme: {
@@ -210,7 +206,7 @@
       background: #EDF6F3;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.left-3{left:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-3{top:0.75rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-\[320px\]{height:320px}.h-auto{height:auto}.h-14{height:3.5rem}.max-h-\[380px\]{max-height:380px}.min-h-\[180px\]{min-height:180px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.min-w-max{min-width:max-content}.max-w-\[1440px\]{max-width:1440px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-\[95px\]{max-width:95px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-24{--tw-translate-y:6rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.select-all{-webkit-user-select:all;user-select:all}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-0\.5{gap:0.125rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-warmborder > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 236 230 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-sage\/15{border-color:rgb(74 124 111 / 0.15)}.border-sage\/20{border-color:rgb(74 124 111 / 0.2)}.border-sage\/25{border-color:rgb(74 124 111 / 0.25)}.border-terracotta\/20{border-color:rgb(217 119 87 / 0.2)}.border-warmborder{--tw-border-opacity:1;border-color:rgb(239 236 230 / var(--tw-border-opacity, 1))}.bg-\[\#2D2A26\]{--tw-bg-opacity:1;background-color:rgb(45 42 38 / var(--tw-bg-opacity, 1))}.bg-\[\#6EE7B7\]{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.bg-\[\#F3EFE8\]{--tw-bg-opacity:1;background-color:rgb(243 239 232 / var(--tw-bg-opacity, 1))}.bg-\[\#F3EFE8\]\/90{background-color:rgb(243 239 232 / 0.9)}.bg-\[\#F5F2EC\]{--tw-bg-opacity:1;background-color:rgb(245 242 236 / var(--tw-bg-opacity, 1))}.bg-\[\#F6FBF9\]{--tw-bg-opacity:1;background-color:rgb(246 251 249 / var(--tw-bg-opacity, 1))}.bg-\[\#FBF9F6\]{--tw-bg-opacity:1;background-color:rgb(251 249 246 / var(--tw-bg-opacity, 1))}.bg-sage{--tw-bg-opacity:1;background-color:rgb(74 124 111 / var(--tw-bg-opacity, 1))}.bg-sage-light{--tw-bg-opacity:1;background-color:rgb(237 246 243 / var(--tw-bg-opacity, 1))}.bg-sage-light\/80{background-color:rgb(237 246 243 / 0.8)}.bg-skysoft-light{--tw-bg-opacity:1;background-color:rgb(238 244 250 / var(--tw-bg-opacity, 1))}.bg-terracotta{--tw-bg-opacity:1;background-color:rgb(217 119 87 / var(--tw-bg-opacity, 1))}.bg-terracotta-light{--tw-bg-opacity:1;background-color:rgb(253 242 236 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#F7F4EE\]{--tw-bg-opacity:1;background-color:rgb(247 244 238 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pb-3\.5{padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-9{padding-left:2.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-extrabold{font-weight:800}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-ink-main{--tw-text-opacity:1;color:rgb(45 42 38 / var(--tw-text-opacity, 1))}.text-ink-muted{--tw-text-opacity:1;color:rgb(156 149 139 / var(--tw-text-opacity, 1))}.text-ink-sub{--tw-text-opacity:1;color:rgb(110 104 95 / var(--tw-text-opacity, 1))}.text-sage{--tw-text-opacity:1;color:rgb(74 124 111 / var(--tw-text-opacity, 1))}.text-sage-dark{--tw-text-opacity:1;color:rgb(56 99 88 / var(--tw-text-opacity, 1))}.text-skysoft-dark{--tw-text-opacity:1;color:rgb(59 110 156 / var(--tw-text-opacity, 1))}.text-terracotta-dark{--tw-text-opacity:1;color:rgb(200 90 50 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-ink-muted\/40{color:rgb(156 149 139 / 0.4)}.placeholder-ink-muted::placeholder{--tw-placeholder-opacity:1;color:rgb(156 149 139 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-\[0_-6px_24px_rgba\(45\2c 42\2c 38\2c 0\.06\)\]{--tw-shadow:0 -6px 24px rgba(45,42,38,0.06);--tw-shadow-colored:0 -6px 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 4px 20px rgba(45, 42, 38, 0.04);--tw-shadow-colored:0 4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-sage\/30:hover{border-color:rgb(74 124 111 / 0.3)}.hover\:bg-\[\#F2EFE8\]:hover{--tw-bg-opacity:1;background-color:rgb(242 239 232 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F4F0E8\]:hover{--tw-bg-opacity:1;background-color:rgb(244 240 232 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F7F4EE\]:hover{--tw-bg-opacity:1;background-color:rgb(247 244 238 / var(--tw-bg-opacity, 1))}.hover\:bg-sage:hover{--tw-bg-opacity:1;background-color:rgb(74 124 111 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-dark:hover{--tw-bg-opacity:1;background-color:rgb(56 99 88 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-light:hover{--tw-bg-opacity:1;background-color:rgb(237 246 243 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta:hover{--tw-bg-opacity:1;background-color:rgb(217 119 87 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-dark:hover{--tw-bg-opacity:1;background-color:rgb(200 90 50 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#FBF9F6\]:hover{--tw-bg-opacity:1;background-color:rgb(251 249 246 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-light\/40:hover{background-color:rgb(237 246 243 / 0.4)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-ink-main:hover{--tw-text-opacity:1;color:rgb(45 42 38 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-sage-dark:hover{--tw-text-opacity:1;color:rgb(56 99 88 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-soft-hover:hover{--tw-shadow:0 8px 28px rgba(45, 42, 38, 0.07);--tw-shadow-colored:0 8px 28px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-sage:focus{--tw-border-opacity:1;border-color:rgb(74 124 111 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-sage:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(74 124 111 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:right-6{right:1.5rem}.sm\:inline-block{display:inline-block}.sm\:h-11{height:2.75rem}.sm\:h-6{height:1.5rem}.sm\:h-\[360px\]{height:360px}.sm\:w-11{width:2.75rem}.sm\:w-56{width:14rem}.sm\:w-6{width:1.5rem}.sm\:w-64{width:16rem}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-5{gap:1.25rem}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-4{padding-top:1rem;padding-bottom:1rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 768px){.md\:bottom-6{bottom:1.5rem}.md\:block{display:block}.md\:inline{display:inline}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-start{justify-content:flex-start}.lg\:justify-end{justify-content:flex-end}.lg\:justify-between{justify-content:space-between}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb930683" type="text/javascript" charset="UTF-8" gapi_processed="true"></script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.left-3{left:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-3{top:0.75rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-\[320px\]{height:320px}.h-auto{height:auto}.h-14{height:3.5rem}.max-h-\[380px\]{max-height:380px}.min-h-\[180px\]{min-height:180px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.min-w-max{min-width:max-content}.max-w-\[1440px\]{max-width:1440px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-\[95px\]{max-width:95px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-24{--tw-translate-y:6rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.select-all{-webkit-user-select:all;user-select:all}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-0\.5{gap:0.125rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-warmborder > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 236 230 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-sage\/15{border-color:rgb(74 124 111 / 0.15)}.border-sage\/20{border-color:rgb(74 124 111 / 0.2)}.border-sage\/25{border-color:rgb(74 124 111 / 0.25)}.border-terracotta\/20{border-color:rgb(217 119 87 / 0.2)}.border-warmborder{--tw-border-opacity:1;border-color:rgb(239 236 230 / var(--tw-border-opacity, 1))}.bg-\[\#2D2A26\]{--tw-bg-opacity:1;background-color:rgb(45 42 38 / var(--tw-bg-opacity, 1))}.bg-\[\#6EE7B7\]{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.bg-\[\#F3EFE8\]{--tw-bg-opacity:1;background-color:rgb(243 239 232 / var(--tw-bg-opacity, 1))}.bg-\[\#F3EFE8\]\/90{background-color:rgb(243 239 232 / 0.9)}.bg-\[\#F5F2EC\]{--tw-bg-opacity:1;background-color:rgb(245 242 236 / var(--tw-bg-opacity, 1))}.bg-\[\#F6FBF9\]{--tw-bg-opacity:1;background-color:rgb(246 251 249 / var(--tw-bg-opacity, 1))}.bg-\[\#FBF9F6\]{--tw-bg-opacity:1;background-color:rgb(251 249 246 / var(--tw-bg-opacity, 1))}.bg-sage{--tw-bg-opacity:1;background-color:rgb(74 124 111 / var(--tw-bg-opacity, 1))}.bg-sage-light{--tw-bg-opacity:1;background-color:rgb(237 246 243 / var(--tw-bg-opacity, 1))}.bg-sage-light\/80{background-color:rgb(237 246 243 / 0.8)}.bg-skysoft-light{--tw-bg-opacity:1;background-color:rgb(238 244 250 / var(--tw-bg-opacity, 1))}.bg-terracotta{--tw-bg-opacity:1;background-color:rgb(217 119 87 / var(--tw-bg-opacity, 1))}.bg-terracotta-light{--tw-bg-opacity:1;background-color:rgb(253 242 236 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#F7F4EE\]{--tw-bg-opacity:1;background-color:rgb(247 244 238 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pb-3\.5{padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-9{padding-left:2.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-extrabold{font-weight:800}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-ink-main{--tw-text-opacity:1;color:rgb(45 42 38 / var(--tw-text-opacity, 1))}.text-ink-muted{--tw-text-opacity:1;color:rgb(156 149 139 / var(--tw-text-opacity, 1))}.text-ink-sub{--tw-text-opacity:1;color:rgb(110 104 95 / var(--tw-text-opacity, 1))}.text-sage{--tw-text-opacity:1;color:rgb(74 124 111 / var(--tw-text-opacity, 1))}.text-sage-dark{--tw-text-opacity:1;color:rgb(56 99 88 / var(--tw-text-opacity, 1))}.text-skysoft-dark{--tw-text-opacity:1;color:rgb(59 110 156 / var(--tw-text-opacity, 1))}.text-terracotta-dark{--tw-text-opacity:1;color:rgb(200 90 50 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-ink-muted\/40{color:rgb(156 149 139 / 0.4)}.placeholder-ink-muted::placeholder{--tw-placeholder-opacity:1;color:rgb(156 149 139 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-\[0_-6px_24px_rgba\(45\2c 42\2c 38\2c 0\.06\)\]{--tw-shadow:0 -6px 24px rgba(45,42,38,0.06);--tw-shadow-colored:0 -6px 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 4px 20px rgba(45, 42, 38, 0.04);--tw-shadow-colored:0 4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-sage\/30:hover{border-color:rgb(74 124 111 / 0.3)}.hover\:bg-\[\#F2EFE8\]:hover{--tw-bg-opacity:1;background-color:rgb(242 239 232 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F4F0E8\]:hover{--tw-bg-opacity:1;background-color:rgb(244 240 232 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F7F4EE\]:hover{--tw-bg-opacity:1;background-color:rgb(247 244 238 / var(--tw-bg-opacity, 1))}.hover\:bg-sage:hover{--tw-bg-opacity:1;background-color:rgb(74 124 111 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-dark:hover{--tw-bg-opacity:1;background-color:rgb(56 99 88 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-light:hover{--tw-bg-opacity:1;background-color:rgb(237 246 243 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta:hover{--tw-bg-opacity:1;background-color:rgb(217 119 87 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-dark:hover{--tw-bg-opacity:1;background-color:rgb(200 90 50 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#FBF9F6\]:hover{--tw-bg-opacity:1;background-color:rgb(251 249 246 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-light\/40:hover{background-color:rgb(237 246 243 / 0.4)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-ink-main:hover{--tw-text-opacity:1;color:rgb(45 42 38 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-sage-dark:hover{--tw-text-opacity:1;color:rgb(56 99 88 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-soft-hover:hover{--tw-shadow:0 8px 28px rgba(45, 42, 38, 0.07);--tw-shadow-colored:0 8px 28px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-sage:focus{--tw-border-opacity:1;border-color:rgb(74 124 111 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-sage:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(74 124 111 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:right-6{right:1.5rem}.sm\:inline-block{display:inline-block}.sm\:h-11{height:2.75rem}.sm\:h-6{height:1.5rem}.sm\:h-\[360px\]{height:360px}.sm\:w-11{width:2.75rem}.sm\:w-56{width:14rem}.sm\:w-6{width:1.5rem}.sm\:w-64{width:16rem}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-5{gap:1.25rem}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-4{padding-top:1rem;padding-bottom:1rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 768px){.md\:bottom-6{bottom:1.5rem}.md\:block{display:block}.md\:inline{display:inline}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-start{justify-content:flex-start}.lg\:justify-end{justify-content:flex-end}.lg\:justify-between{justify-content:space-between}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb930683" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -824,9 +820,6 @@
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-terracotta-light text-terracotta-dark font-semibold">↑ 偏高提示</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-skysoft-light text-skysoft-dark font-semibold">↓ 偏低提示</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-light text-sage-dark font-semibold">正常</span>
-            <button type="button" onclick="exportExcel()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage text-white font-semibold hover:bg-sage-dark active:scale-95 transition-all shadow-soft">
-              📊 匯出 Excel (.xlsx)
-            </button>
           </div>
         </div>
 
@@ -2728,11 +2721,14 @@
               <button type="button" onclick="exportStandaloneHTML()" class="px-4 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark active:scale-95 transition-all shadow-soft">
                 💾 儲存獨立網頁檔 (.html)
               </button>
-              <button type="button" onclick="exportExcel()" class="px-4 py-2.5 rounded-full bg-[#EDF6F3] text-sage-dark border border-sage/30 text-xs sm:text-sm font-bold hover:bg-sage hover:text-white active:scale-95 transition-all shadow-soft">
-                📊 匯出歷史 Excel (.xlsx)
-              </button>
               <button type="button" onclick="exportJSON()" class="px-4 py-2.5 rounded-full bg-white text-sage-dark border border-sage/25 text-xs sm:text-sm font-semibold hover:bg-sage-light active:scale-95 transition-all">
                 📤 匯出資料包 (.json)
+              </button>
+              <button type="button" onclick="exportXLSX()" class="px-4 py-2.5 rounded-full bg-white text-sage-dark border border-sage/25 text-xs sm:text-sm font-semibold hover:bg-sage-light active:scale-95 transition-all">
+                📊 匯出 Excel (.xlsx)
+              </button>
+              <button type="button" onclick="exportCSV()" class="px-4 py-2.5 rounded-full bg-white text-sage-dark border border-sage/25 text-xs sm:text-sm font-semibold hover:bg-sage-light active:scale-95 transition-all">
+                📄 匯出 CSV (.csv)
               </button>
               <button type="button" onclick="document.getElementById('jsonRestoreInput').click()" class="px-4 py-2.5 rounded-full bg-white text-ink-main border border-warmborder text-xs sm:text-sm font-semibold hover:bg-[#F2EFE8] active:scale-95 transition-all">
                 📥 匯入資料包 (.json)
@@ -2747,11 +2743,11 @@
       <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-7 shadow-soft space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-ink-main">📤 匯入檢驗報告檔案或貼上報告（自動辨識帶入數值）</h2>
-            <p class="text-xs sm:text-sm text-ink-sub mt-1">支援匯入 <strong class="text-sage-dark">Excel (.xlsx / .xls)、PDF 檢驗報告、CSV / TXT / JSON</strong> 或直接貼上醫院／健保快易通文字；自動擷取日期、數值與參考標準，未知項目自動建立。</p>
+            <h2 class="text-lg font-bold text-ink-main">📤 上傳或貼上每次檢驗報告（自動新增未知項目）</h2>
+            <p class="text-xs sm:text-sm text-ink-sub mt-1">支援匯入 CSV / TXT / JSON 或直接貼上醫院與健保快易通文字；若出現資料庫尚未收錄的新檢驗項目，系統將自動建立並帶入。</p>
           </div>
           <div class="flex items-center gap-2 bg-sage-light px-4 py-2 rounded-2xl border border-sage/15">
-            <label for="uploadReportDate" class="text-xs font-bold text-sage-dark">預設報告日期：</label>
+            <label for="uploadReportDate" class="text-xs font-bold text-sage-dark">報告檢驗日期：</label>
             <input type="date" id="uploadReportDate" class="bg-white px-2.5 py-1 rounded-lg border border-warmborder text-xs sm:text-sm font-semibold text-ink-main tabular-nums">
           </div>
         </div>
@@ -2759,10 +2755,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- 左側拖曳檔案區 -->
           <div id="uploadDropzone" onclick="document.getElementById('fileImportInput').click()" class="dropzone-warm rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer min-h-[180px]">
-            <div class="w-12 h-12 rounded-2xl bg-white shadow-soft flex items-center justify-center text-2xl mb-3">📂</div>
-            <p class="text-sm font-bold text-sage-dark">點擊選擇檢驗報告檔案，或將檔案拖曳至此處</p>
-            <p class="text-xs text-ink-sub mt-1">支援 <strong>.xlsx / .xls / .pdf / .csv / .tsv / .txt / .json</strong>，或檢驗單照片 (.jpg, .png)</p>
-            <input type="file" id="fileImportInput" accept=".xlsx,.xls,.pdf,.csv,.tsv,.txt,.json,image/*" class="hidden" onchange="handleFileImport(event)">
+            <div class="w-12 h-12 rounded-2xl bg-white shadow-soft flex items-center justify-center text-2xl mb-3">📄</div>
+            <p class="text-sm font-bold text-sage-dark">點擊選擇報告檔案，或將檔案拖曳至此處</p>
+            <p class="text-xs text-ink-sub mt-1">支援 .csv / .tsv / .txt / .json 備份檔，或檢驗單圖片 (.jpg, .png) 並列核對</p>
+            <input type="file" id="fileImportInput" accept=".csv,.tsv,.txt,.json,image/*" class="hidden" onchange="handleFileImport(event)">
           </div>
 
           <!-- 右側智慧文字貼上區 -->
@@ -2789,6 +2785,13 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
             <span class="text-sm font-bold text-sage-dark">🖼️ 檢驗單照片對照區</span>
             <button type="button" onclick="document.getElementById('imageComparePanel').classList.add('hidden')" class="text-xs text-ink-sub hover:text-ink-main">關閉預覽</button>
           </div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <button type="button" id="ocrRunBtn" onclick="runImageOCR()" class="px-4 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark active:scale-95 transition-all shadow-soft">
+              🔍 辨識圖片並填入數值
+            </button>
+            <span id="ocrStatus" class="text-xs text-ink-sub">辨識在你的瀏覽器內進行，照片不會上傳；首次使用需連網下載辨識引擎（約數 MB）。</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#F5F2EC] overflow-hidden mb-3 hidden" id="ocrBarWrap"><div id="ocrBar" class="h-2 bg-sage" style="width:0%"></div></div>
           <div class="bg-[#2D2A26] rounded-2xl p-3 max-h-[380px] overflow-auto flex justify-center">
             <img id="uploadedReportImg" src="" alt="檢驗報告照片" class="max-w-full h-auto rounded-xl">
           </div>
@@ -5083,189 +5086,14 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
       event.target.value = '';
     }
 
-    function normalizeDateString(raw) {
-      if (!raw) return '';
-      if (raw instanceof Date && !isNaN(raw)) {
-        const y = raw.getFullYear();
-        const m = String(raw.getMonth() + 1).padStart(2, '0');
-        const d = String(raw.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-      const s = String(raw).trim();
-      // 民國年 e.g. 115/08/28 or 115.08.28 or 115-08-28 or 115年08月28日
-      let m = s.match(/^(1\d{2})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})日?$/);
-      if (m) {
-        const y = parseInt(m[1], 10) + 1911;
-        return `${y}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      }
-      // 西元年 e.g. 2026/08/28, 2026-8-28, 2026.08.28, 2026年8月28日
-      m = s.match(/^(20\d{2})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})日?$/);
-      if (m) {
-        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      }
-      // 8碼純數字 20260828
-      m = s.match(/^(20\d{2})(\d{2})(\d{2})$/);
-      if (m) {
-        return `${m[1]}-${m[2]}-${m[3]}`;
-      }
-      return '';
-    }
-
-    function detectDateInText(rawText) {
-      const mWest = rawText.match(/(20\d{2})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})日?/);
-      if (mWest) return `${mWest[1]}-${mWest[2].padStart(2, '0')}-${mWest[3].padStart(2, '0')}`;
-      const mRoc = rawText.match(/(?:報告日期|採檢日期|檢驗日期|日期)[：:\s]*(1\d{2})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})日?/);
-      if (mRoc) return `${parseInt(mRoc[1], 10) + 1911}-${mRoc[2].padStart(2, '0')}-${mRoc[3].padStart(2, '0')}`;
-      return '';
-    }
-
-    function isLikelyTestValue(v) {
-      const s = String(v ?? '').trim();
-      if (!s || s === '·' || s === '-' || s === '--' || s === 'N/A' || s === 'NULL') return false;
-      if (/^[<>＜＞≦≧]?\s*-?\d+(?:\.\d+)?$/.test(s)) return true;
-      if (/^(Negative|Positive|Normal|Reactive|Non-reactive|Trace|Neg|Pos|\+{1,4}|\-{1,2}|\d+\+|XR|XN)$/i.test(s)) return true;
-      return false;
-    }
-
-    function pushParsedCandidate(rows, dateStr, rawName, rawVal, extractedRef, extractedDesc) {
-      const name = String(rawName || '').trim();
-      const val = String(rawVal || '').trim();
-      if (!name || !isLikelyTestValue(val)) return;
-      // 過濾常見表頭或雜訊字眼
-      if (/^(檢驗項目|項目名稱|項目|測試項目|參考範圍|參考區間|參考值|單位|結果|檢驗值|日期|備註|說明|分類|系統分類|item|test|name|value|result|ref|unit|date)$/i.test(name)) return;
-
-      const existing = findExistingItem(name);
-      rows.push({
-        checked: true,
-        date: dateStr,
-        name: existing ? existing.name : name,
-        val,
-        existing,
-        category: existing ? existing.category : guessCategoryByName(name),
-        ref: existing ? (existing.ref || extractedRef || '') : (extractedRef || ''),
-        desc: existing ? existing.desc : (extractedDesc || '')
-      });
-    }
-
-    function parseExcelRowsToPreview(aoa, sheetName) {
-      const defaultDate = document.getElementById('uploadReportDate').value || new Date().toISOString().slice(0, 10);
-      const rows = [];
-      if (!Array.isArray(aoa) || aoa.length === 0) return rows;
-
-      // 1. 尋找是否為「橫向歷年矩陣表格」（第一列或前幾列包含多個日期欄位）
-      let headerRowIdx = -1;
-      let dateColMap = {}; // colIndex -> 'YYYY-MM-DD'
-      for (let r = 0; r < Math.min(aoa.length, 6); r++) {
-        const row = aoa[r] || [];
-        const foundDates = {};
-        row.forEach((cell, cIdx) => {
-          const d = normalizeDateString(cell);
-          if (d) foundDates[cIdx] = d;
-        });
-        if (Object.keys(foundDates).length >= 1) {
-          headerRowIdx = r;
-          dateColMap = foundDates;
-          break;
-        }
-      }
-
-      if (headerRowIdx !== -1 && Object.keys(dateColMap).length >= 1) {
-        const headerRow = aoa[headerRowIdx] || [];
-        let nameCol = 0, refCol = -1, descCol = -1;
-        headerRow.forEach((cell, idx) => {
-          const h = String(cell || '').trim();
-          if (/項目/.test(h) && !/分類|說明/.test(h)) nameCol = idx;
-          else if (/參考/.test(h)) refCol = idx;
-          else if (/說明|臨床|備註/.test(h)) descCol = idx;
-        });
-
-        for (let r = headerRowIdx + 1; r < aoa.length; r++) {
-          const row = aoa[r] || [];
-          const rawName = String(row[nameCol] || '').trim();
-          if (!rawName) continue;
-          const refStr = refCol >= 0 ? String(row[refCol] || '').trim() : '';
-          const descStr = descCol >= 0 ? String(row[descCol] || '').trim() : '';
-          Object.entries(dateColMap).forEach(([cIdxStr, dStr]) => {
-            const cIdx = Number(cIdxStr);
-            const rawVal = row[cIdx];
-            if (isLikelyTestValue(rawVal)) {
-              pushParsedCandidate(rows, dStr, rawName, rawVal, refStr, descStr);
-            }
-          });
-        }
-        if (rows.length > 0) return rows;
-      }
-
-      // 2. 直向單次/多次明細表格（含欄位名稱如：日期、檢驗項目、數值/結果、參考範圍）
-      let colHeaderIdx = -1;
-      let colMap = { date: -1, name: -1, val: -1, ref: -1, desc: -1 };
-      for (let r = 0; r < Math.min(aoa.length, 8); r++) {
-        const row = aoa[r] || [];
-        const tmp = { date: -1, name: -1, val: -1, ref: -1, desc: -1 };
-        row.forEach((cell, idx) => {
-          const h = String(cell || '').trim();
-          if (/日期|date/i.test(h)) tmp.date = idx;
-          else if (/項目|名稱|item|test|name/i.test(h) && !/分類/.test(h)) tmp.name = idx;
-          else if (/數值|結果|檢驗值|value|result/i.test(h)) tmp.val = idx;
-          else if (/參考|標準|ref|range/i.test(h)) tmp.ref = idx;
-          else if (/說明|備註|desc|note/i.test(h)) tmp.desc = idx;
-        });
-        if (tmp.name !== -1 && tmp.val !== -1) {
-          colHeaderIdx = r;
-          colMap = tmp;
-          break;
-        }
-      }
-
-      if (colHeaderIdx !== -1) {
-        for (let r = colHeaderIdx + 1; r < aoa.length; r++) {
-          const row = aoa[r] || [];
-          const rawName = row[colMap.name];
-          const rawVal = row[colMap.val];
-          const dStr = (colMap.date !== -1 ? normalizeDateString(row[colMap.date]) : '') || defaultDate;
-          const refStr = colMap.ref !== -1 ? String(row[colMap.ref] || '').trim() : '';
-          const descStr = colMap.desc !== -1 ? String(row[colMap.desc] || '').trim() : '';
-          pushParsedCandidate(rows, dStr, rawName, rawVal, refStr, descStr);
-        }
-        if (rows.length > 0) return rows;
-      }
-
-      // 3. 通用無表頭表格：逐列掃描 [項目名稱, 數值, (可選)參考範圍]
-      let detectedDate = defaultDate;
-      aoa.forEach(row => {
-        if (!Array.isArray(row)) return;
-        const cells = row.map(c => String(c ?? '').trim()).filter(Boolean);
-        if (cells.length === 0) return;
-        for (const c of cells) {
-          const maybeDate = normalizeDateString(c);
-          if (maybeDate && cells.length <= 2) { detectedDate = maybeDate; return; }
-        }
-        if (cells.length >= 2) {
-          const d0 = normalizeDateString(cells[0]);
-          if (d0 && cells.length >= 3) {
-            pushParsedCandidate(rows, d0, cells[1], cells[2], cells[3] || '', '');
-          } else {
-            const refCandidate = cells.slice(2).find(c => /[~\-<>＜＞]/.test(c)) || '';
-            pushParsedCandidate(rows, detectedDate, cells[0], cells[1], refCandidate, '');
-          }
-        }
-      });
-
-      return rows;
-    }
-
-    async function processUploadedFile(file) {
+    function processUploadedFile(file) {
       const nameLower = file.name.toLowerCase();
-
-      // 1. 檢驗單照片（顯示並列核對預覽）
       if (file.type.startsWith('image/')) {
         document.getElementById('uploadedReportImg').src = URL.createObjectURL(file);
         document.getElementById('imageComparePanel').classList.remove('hidden');
-        showToast('已載入報告照片，請對照右側輸入數值');
+        showToast('已載入報告照片，可按「辨識圖片並填入數值」自動帶入');
         return;
       }
-
-      // 2. JSON 完整資料包還原
       if (nameLower.endsWith('.json')) {
         const reader = new FileReader();
         reader.onload = e => {
@@ -5285,99 +5113,141 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
         reader.readAsText(file, 'utf-8');
         return;
       }
-
-      // 3. Excel 檔案 (.xlsx / .xls) 自動解析
-      if (nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls')) {
-        if (typeof XLSX === 'undefined') {
-          showToast('Excel 解析元件尚未載入完成，請確認網路連線或稍後再試');
-          return;
-        }
-        try {
-          const buf = await file.arrayBuffer();
-          const wb = XLSX.read(buf, { type: 'array', cellDates: true });
-          let allRows = [];
-          // 優先尋找名稱含「矩陣」或「明細」的工作表，否則讀取第一個工作表
-          const preferredSheets = wb.SheetNames.filter(n => /矩陣|明細|報告|檢驗/.test(n));
-          const sheetsToRead = preferredSheets.length > 0 ? preferredSheets.slice(0, 1) : wb.SheetNames.slice(0, 1);
-          sheetsToRead.forEach(sName => {
-            const ws = wb.Sheets[sName];
-            const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, dateNF: 'yyyy-mm-dd' });
-            allRows = allRows.concat(parseExcelRowsToPreview(aoa, sName));
-          });
-
-          if (allRows.length === 0) {
-            showToast('未能從 Excel 檔案辨識出檢驗數據，請確認表格包含項目名稱與數值');
-            return;
-          }
-          pendingParsedRows = allRows;
-          document.getElementById('smartPasteInput').value =
-            allRows.slice(0, 50).map(r => `${r.date}\t${r.name}\t${r.val}${r.ref ? ` (${r.ref})` : ''}`).join('\n') +
-            (allRows.length > 50 ? `\n...（共 ${allRows.length} 筆，請於下方預覽表確認）` : '');
-          renderParsedPreview();
-          showToast(`已從 Excel 成功解析 ${allRows.length} 筆檢驗數據！`);
-        } catch (err) {
-          console.error(err);
-          showToast('Excel 檔案讀取失敗，請確認檔案未加密或損毀');
-        }
-        return;
-      }
-
-      // 4. PDF 檢驗報告自動擷取文字與數值
-      if (nameLower.endsWith('.pdf')) {
-        if (typeof pdfjsLib === 'undefined') {
-          showToast('PDF 解析元件尚未載入完成，請確認網路連線或稍後再試');
-          return;
-        }
-        try {
-          showToast('正在解析 PDF 檢驗報告內容...');
-          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-          let fullText = '';
-          for (let p = 1; p <= pdf.numPages; p++) {
-            const page = await pdf.getPage(p);
-            const content = await page.getTextContent();
-            // 依據 Y 座標分組同一列文字，還原醫院報告橫向排版
-            const lineMap = new Map();
-            content.items.forEach(it => {
-              const str = (it.str || '').trim();
-              if (!str) return;
-              const yKey = Math.round((it.transform[5] || 0) / 4) * 4;
-              if (!lineMap.has(yKey)) lineMap.set(yKey, []);
-              lineMap.get(yKey).push({ x: it.transform[4] || 0, str });
-            });
-            const sortedY = Array.from(lineMap.keys()).sort((a, b) => b - a);
-            sortedY.forEach(y => {
-              const lineStr = lineMap.get(y).sort((a, b) => a.x - b.x).map(o => o.str).join(' ');
-              fullText += lineStr + '\n';
-            });
-          }
-
-          const detectedDate = detectDateInText(fullText);
-          if (detectedDate) {
-            document.getElementById('uploadReportDate').value = detectedDate;
-          }
-          document.getElementById('smartPasteInput').value = fullText.trim();
-          parseSmartText(fullText);
-        } catch (err) {
-          console.error(err);
-          showToast('PDF 解析失敗（若為純掃描圖片型 PDF，請截圖以圖片匯入核對）');
-        }
-        return;
-      }
-
-      // 5. CSV / TSV / TXT 純文字檔案
       const reader = new FileReader();
       reader.onload = e => {
-        const content = e.target.result;
-        const detectedDate = detectDateInText(content);
-        if (detectedDate) {
-          document.getElementById('uploadReportDate').value = detectedDate;
-        }
-        document.getElementById('smartPasteInput').value = content;
-        parseSmartText(content);
+        document.getElementById('smartPasteInput').value = e.target.result;
+        parseSmartText(e.target.result);
       };
       reader.readAsText(file, 'utf-8');
+    }
+
+
+    // =========================================================================
+    // 圖片辨識（瀏覽器內 OCR：Tesseract.js）→ 轉成「項目 數值 (範圍)」→ 進入原有的解析確認清單
+    // =========================================================================
+    let _tessPromise = null;
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (_tessPromise) return _tessPromise;
+      _tessPromise = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+        sc.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract 未載入'));
+        sc.onerror = () => { _tessPromise = null; reject(new Error('無法下載辨識引擎，請確認網路連線')); };
+        document.head.appendChild(sc);
+      });
+      return _tessPromise;
+    }
+
+    function preprocessForOCR(img) {
+      const targetW = Math.min(2600, Math.max(1600, img.naturalWidth));
+      const scale = targetW / img.naturalWidth;
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const im = ctx.getImageData(0, 0, c.width, c.height), d = im.data;
+      let lo = 255, hi = 0;
+      for (let i = 0; i < d.length; i += 4) { const g = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+      const span = Math.max(40, hi - lo);
+      for (let i = 0; i < d.length; i += 4) { const g = Math.max(0, Math.min(255, ((d[i] - lo) * 255) / span)); d[i] = d[i + 1] = d[i + 2] = g; }
+      ctx.putImageData(im, 0, 0);
+      return c;
+    }
+
+    function ocrNormLine(line) {
+      return line
+        .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[｜|¦]/g, ' ').replace(/[“”"]/g, '').replace(/[—–－]/g, '-').replace(/～/g, '~')
+        .replace(/\s+/g, ' ').trim();
+    }
+
+    // 把 OCR 純文字轉成「名稱 數值 (範圍)」文字行，並嘗試辨識報告日期
+    function ocrTextToLines(text) {
+      const lines = String(text || '').split(/\r?\n/).map(ocrNormLine).filter(Boolean);
+      let reportDate = '';
+      const known = [];
+      appData.items.forEach(it => { [it.name, it.rawName].forEach(n => { if (n && n.length >= 1) known.push({ key: n, canon: it.name }); }); });
+      Object.keys(ITEM_ALIASES).forEach(k => { if (/^[a-z0-9 .\-\/()+#]+$/i.test(k)) known.push({ key: k, canon: ITEM_ALIASES[k] }); });
+      known.sort((a, b) => b.key.length - a.key.length);
+
+      const esc = x => x.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+      const numRe = /[<>]?\s*-?\d+(?:\.\d+)?|\b(?:Negative|Positive|Neg|Pos|Normal)\b|\d\+|\+{1,4}/i;
+      const refRe = /(\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?|[<>≦≧]=?\s*\d+(?:\.\d+)?)/;
+      const out = [], seen = new Set();
+
+      lines.forEach(raw => {
+        if (!reportDate) {
+          let m = raw.match(/(20\d{2})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})/);
+          if (m) reportDate = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+          else if ((m = raw.match(/\b(1[01]\d)[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/))) reportDate = `${1911 + +m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+        }
+        if (/(20\d{2}[\/\-.]\d{1,2}[\/\-.]\d{1,2})/.test(raw) && !/[A-Za-z]{2,}\s+\d/.test(raw)) return;
+        const line = raw.replace(/^[\d.)\]\s]{1,4}(?=[A-Za-z])/, '').replace(/^[^A-Za-z0-9一-龥]+/, '');
+        let name = '', rest = '';
+        for (const k of known) {
+          const re = new RegExp('^' + esc(k.key).replace(/\\ /g, '\\s*') + '(?![A-Za-z])', 'i');
+          const m = line.match(re);
+          if (m) { name = k.canon; rest = line.slice(m[0].length); break; }
+        }
+        if (!name) {
+          const m = line.match(/^([A-Za-z][A-Za-z0-9.\-\/()#]{1,22}(?: [A-Za-z0-9.\-\/()#]{1,10})?)\s+(?=[<>]?\s*-?\d)/);
+          if (!m || /^(page|tel|fax|id|no|age|sex|date|time|dr)\b/i.test(m[1])) return;
+          name = m[1].trim(); rest = line.slice(m[0].length);
+        }
+        rest = rest.replace(/^[\s:：=.\-]+/, '');
+        const vm = rest.match(numRe);
+        if (!vm || vm.index > 12) return;
+        const val = vm[0].replace(/\s+/g, '');
+        const after = rest.slice(vm.index + vm[0].length);
+        const rm = after.match(refRe);
+        const ref = rm ? rm[1].replace(/\s+/g, '') : '';
+        const key = name.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push(`${name} ${val}${ref ? ` (${ref})` : ''}`);
+      });
+      return { lines: out, reportDate };
+    }
+
+    async function runImageOCR() {
+      const img = document.getElementById('uploadedReportImg');
+      const status = document.getElementById('ocrStatus'), btn = document.getElementById('ocrRunBtn');
+      const barWrap = document.getElementById('ocrBarWrap'), bar = document.getElementById('ocrBar');
+      if (!img || !img.src || !img.complete || !img.naturalWidth) { showToast('請先上傳檢驗單照片'); return; }
+      btn.disabled = true; btn.classList.add('opacity-60'); barWrap.classList.remove('hidden');
+      const setP = (t, p) => { status.textContent = t; if (p != null) bar.style.width = Math.round(p * 100) + '%'; };
+      let worker = null;
+      try {
+        setP('載入辨識引擎中…', 0.02);
+        const T = await loadTesseract();
+        worker = await T.createWorker('eng', 1, {
+          logger: m => { if (m.status === 'recognizing text') setP('辨識中… ' + Math.round(m.progress * 100) + '%', 0.2 + m.progress * 0.75); else if (m.status) setP('準備辨識引擎（' + m.status + '）…', 0.08); }
+        });
+        await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+        setP('影像前處理…', 0.15);
+        const canvas = preprocessForOCR(img);
+        const { data } = await worker.recognize(canvas);
+        const { lines, reportDate } = ocrTextToLines(data.text);
+        if (reportDate) document.getElementById('uploadReportDate').value = reportDate;
+        document.getElementById('smartPasteInput').value = lines.join('\n') || data.text;
+        if (!lines.length) {
+          setP('未辨識出「項目＋數值」，已把原始文字放進上方輸入框，可手動整理後按解析。', 1);
+          showToast('未能辨識出有效數值，請改拍清晰、正面的照片');
+        } else {
+          parseSmartText(lines.join('\n'));
+          setP(`辨識完成：${lines.length} 筆${reportDate ? '，報告日期 ' + reportDate : '（未偵測到日期，請確認上方日期）'}。請在下方清單逐筆核對後再寫入。`, 1);
+        }
+      } catch (err) {
+        console.warn('OCR 失敗', err);
+        setP('辨識失敗：' + (err && err.message ? err.message : err) + '。可改用手動貼上文字。', 0);
+        showToast('圖片辨識失敗，請確認網路後再試');
+      } finally {
+        try { if (worker) await worker.terminate(); } catch (_) {}
+        btn.disabled = false; btn.classList.remove('opacity-60');
+      }
     }
 
     function fillSampleSmartText() {
@@ -5390,11 +5260,7 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
       const text = (rawText || '').trim();
       if (!text) { showToast('請先輸入或貼上檢驗內容'); return; }
 
-      const autoDate = detectDateInText(text);
-      if (autoDate && !document.getElementById('uploadReportDate').value) {
-        document.getElementById('uploadReportDate').value = autoDate;
-      }
-      const defaultDate = document.getElementById('uploadReportDate').value || autoDate || new Date().toISOString().slice(0, 10);
+      const defaultDate = document.getElementById('uploadReportDate').value || new Date().toISOString().slice(0, 10);
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const rows = [];
 
@@ -5405,32 +5271,28 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
           return ' ';
         }).trim();
 
-        let name = '', val = '', rowDate = defaultDate;
+        let name = '', val = '';
         if (clean.includes('\t') || clean.includes(',')) {
           const sep = clean.includes('\t') ? '\t' : ',';
           const parts = clean.split(sep).map(s => s.trim()).filter(Boolean);
-          if (parts.length >= 3 && normalizeDateString(parts[0])) {
-            rowDate = normalizeDateString(parts[0]);
-            name = parts[1];
-            val = parts[2];
-            if (!extractedRef && parts[3] && /[~\-<>＜＞]/.test(parts[3])) extractedRef = parts[3];
-          } else if (parts.length >= 2) {
-            name = parts[0];
-            val = parts[1];
-            if (!extractedRef && parts[2] && /[~\-<>＜＞]/.test(parts[2])) extractedRef = parts[2];
-          }
+          if (parts.length >= 2) { name = parts[0]; val = parts[1]; }
         } else {
-          // 支援醫院報告常見格式：項目名稱 + 數值 + (可選單位) + (可選參考區間)
-          const m = clean.match(/^([A-Za-z0-9\u4e00-\u9fa5\.\-\+\/\(\)（）]+?)[\s:：=]+([<>＜＞≦≧]?\s*-?\d+(?:\.\d+)?|Negative|Positive|Normal|\+|\-|\d+\+)(?:\s+(?:[a-zA-Z\/%\^0-9\u03bc]+))?(?:\s+([\d\.]+\s*[~\-－]\s*[\d\.]+|[<>＜＞≦≧]\s*[\d\.]+))?/i);
-          if (m) {
-            name = m[1].trim();
-            val = m[2].replace(/\s+/g, '');
-            if (!extractedRef && m[3]) extractedRef = m[3].trim();
-          }
+          const m = clean.match(/^([A-Za-z0-9\u4e00-\u9fa5\.\-\+\/\(\)（）]+?)[\s:：=]+([<>＜＞≦≧]?\s*-?\d+(?:\.\d+)?|Negative|Positive|Normal|\+|\-|\d+\+)/i);
+          if (m) { name = m[1].trim(); val = m[2].replace(/\s+/g, ''); }
         }
 
         if (name && val) {
-          pushParsedCandidate(rows, rowDate, name, val, extractedRef, '');
+          const existing = findExistingItem(name);
+          rows.push({
+            checked: true,
+            date: defaultDate,
+            name: existing ? existing.name : name,
+            val,
+            existing,
+            category: existing ? existing.category : guessCategoryByName(name),
+            ref: existing ? (existing.ref || extractedRef) : extractedRef,
+            desc: existing ? existing.desc : ''
+          });
         }
       });
 
@@ -5765,101 +5627,82 @@ Vitamin D 31.0 (30~100)" class="w-full rounded-2xl bg-[#FBF9F6] border border-wa
       showToast('已匯出 JSON 備份檔案');
     }
 
-    function exportExcel() {
-      if (typeof XLSX === 'undefined') {
-        showToast('Excel 匯出元件尚未載入完成，請確認網路連線或稍後再試');
-        return;
-      }
-      try {
-        const wb = XLSX.utils.book_new();
-        const sortedDates = [...appData.dates].sort((a, b) => b.localeCompare(a));
 
-        // 工作表 1：歷年檢驗矩陣總表（項目 × 所有檢驗日期）
-        const matrixHeader = ['系統分類', '檢驗項目', '參考範圍標準', '白話臨床說明', ...sortedDates];
-        const matrixRows = [matrixHeader];
-        appData.items.forEach(item => {
-          const row = [
-            item.category || '其他檢驗項目',
-            item.name || '',
-            (item.ref || '').replace(/\n/g, ' '),
-            item.desc || ''
-          ];
-          sortedDates.forEach(d => {
-            const raw = item.values && item.values[d] !== undefined ? String(item.values[d]).trim() : '';
-            if (raw === '') {
-              row.push('');
-            } else if (/^-?\d+(?:\.\d+)?$/.test(raw)) {
-              row.push(parseFloat(raw));
-            } else {
-              row.push(raw);
-            }
-          });
-          matrixRows.push(row);
-        });
-        const wsMatrix = XLSX.utils.aoa_to_sheet(matrixRows);
-        wsMatrix['!cols'] = [
-          { wch: 22 }, { wch: 18 }, { wch: 24 }, { wch: 34 },
-          ...sortedDates.map(() => ({ wch: 13 }))
-        ];
-        XLSX.utils.book_append_sheet(wb, wsMatrix, '歷年檢驗矩陣總表');
+    // =========================================================================
+    // 匯出 CSV / XLSX（不依賴任何外部套件，離線可用）
+    // =========================================================================
+    function buildExportTables() {
+      const dates = appData.dates.slice();
+      const items = appData.items.slice().sort((a, b) => {
+        const ca = getAllCategories().indexOf(a.category), cb = getAllCategories().indexOf(b.category);
+        return (ca < 0 ? 999 : ca) - (cb < 0 ? 999 : cb);
+      });
+      const refOf = it => String(it.ref || '').replace(/\s*\n\s*/g, ' / ');
+      const matrix = [['類別', '檢驗項目', '參考範圍', ...dates]];
+      const long = [['日期', '類別', '檢驗項目', '數值', '參考範圍']];
+      items.forEach(it => {
+        const v = it.values || {};
+        matrix.push([it.category || '', it.name || '', refOf(it), ...dates.map(d => (v[d] === undefined ? '' : v[d]))]);
+        dates.forEach(d => { if (v[d] !== undefined && v[d] !== '') long.push([d, it.category || '', it.name || '', v[d], refOf(it)]); });
+      });
+      return { matrix, long };
+    }
 
-        // 工作表 2：歷史檢驗逐筆明細（方便 Excel 樞紐分析與篩選）
-        const flatHeader = ['檢驗日期', '系統分類', '檢驗項目', '檢驗數值', '判讀狀態（' + (currentGender === 'F' ? '女性標準' : '男性標準') + '）', '參考範圍標準', '白話臨床說明'];
-        const flatRows = [flatHeader];
-        sortedDates.forEach(d => {
-          appData.items.forEach(item => {
-            const raw = item.values && item.values[d] !== undefined ? String(item.values[d]).trim() : '';
-            if (raw === '') return;
-            const evalRes = evaluateValue(raw, item.ref, currentGender);
-            const valCell = /^-?\d+(?:\.\d+)?$/.test(raw) ? parseFloat(raw) : raw;
-            flatRows.push([
-              d,
-              item.category || '其他檢驗項目',
-              item.name || '',
-              valCell,
-              evalRes.badgeText || '已紀錄',
-              (item.ref || '').replace(/\n/g, ' '),
-              item.desc || ''
-            ]);
-          });
-        });
-        const wsFlat = XLSX.utils.aoa_to_sheet(flatRows);
-        wsFlat['!cols'] = [
-          { wch: 14 }, { wch: 22 }, { wch: 18 }, { wch: 12 }, { wch: 16 }, { wch: 24 }, { wch: 36 }
-        ];
-        XLSX.utils.book_append_sheet(wb, wsFlat, '歷史檢驗逐筆明細');
+    function exportCSV() {
+      const { matrix } = buildExportTables();
+      const esc = c => { const t = String(c ?? ''); return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      const csv = '﻿' + matrix.map(r => r.map(esc).join(',')).join('\r\n');
+      triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `個人健康檢驗日誌_${new Date().toISOString().slice(0, 10)}.csv`);
+      showToast('已匯出 CSV（可用 Excel / Numbers / Google 試算表開啟）');
+    }
 
-        // 工作表 3：指標參考標準與百科清單
-        const refHeader = ['系統分類', '檢驗項目', '參考範圍標準', '白話臨床說明', '累計紀錄次數', '最新檢驗日期', '最新數值'];
-        const refRows = [refHeader];
-        appData.items.forEach(item => {
-          const validDates = sortedDates.filter(d => item.values && item.values[d] !== undefined && String(item.values[d]).trim() !== '');
-          const latestDate = validDates[0] || '';
-          const latestRaw = latestDate ? String(item.values[latestDate]).trim() : '';
-          const latestVal = /^-?\d+(?:\.\d+)?$/.test(latestRaw) ? parseFloat(latestRaw) : latestRaw;
-          refRows.push([
-            item.category || '其他檢驗項目',
-            item.name || '',
-            (item.ref || '').replace(/\n/g, ' '),
-            item.desc || '',
-            validDates.length,
-            latestDate,
-            latestVal
-          ]);
-        });
-        const wsRef = XLSX.utils.aoa_to_sheet(refRows);
-        wsRef['!cols'] = [
-          { wch: 22 }, { wch: 18 }, { wch: 24 }, { wch: 38 }, { wch: 14 }, { wch: 14 }, { wch: 12 }
-        ];
-        XLSX.utils.book_append_sheet(wb, wsRef, '指標參考標準清單');
-
-        const dateTag = new Date().toISOString().slice(0, 10);
-        XLSX.writeFile(wb, `個人健康檢驗日誌_歷史紀錄_${dateTag}.xlsx`);
-        showToast(`已成功匯出 Excel (.xlsx)，共包含 ${sortedDates.length} 次檢驗紀錄！`);
-      } catch (err) {
-        console.error(err);
-        showToast('Excel 匯出失敗，請稍後再試');
-      }
+    function exportXLSX() {
+      const { matrix, long } = buildExportTables();
+      const enc = new TextEncoder();
+      const xe = t => String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const col = n => { let s = ''; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+      const sheetXml = (rows, widths) => {
+        const cols = '<cols>' + widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols>';
+        const body = rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((c, ci) => {
+          const ref = col(ci) + (ri + 1), t = String(c ?? '');
+          if (t === '') return '';
+          const st = ri === 0 ? ' s="1"' : '';
+          if (ri > 0 && (rows === matrix ? ci >= 3 : ci === 3) && /^-?\d+(\.\d+)?$/.test(t)) return `<c r="${ref}"${st}><v>${t}</v></c>`;
+          return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(t)}</t></is></c>`;
+        }).join('') + '</row>').join('');
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+          + cols.replace('<cols>', '<sheetViews><sheetView workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>')
+          + '<sheetData>' + body + '</sheetData></worksheet>';
+      };
+      const w1 = [24, 22, 24, ...appData.dates.map(() => 12)];
+      const sheet1 = sheetXml(matrix, w1);
+      const sheet2 = sheetXml(long, [12, 24, 22, 12, 24]).replace('<pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/>', '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>');
+      const files = {
+        '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+        '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="檢驗數據（依日期）" sheetId="1" r:id="rId1"/><sheet name="明細清單" sheetId="2" r:id="rId2"/></sheets></workbook>',
+        'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+        'xl/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDF6F3"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+        'xl/worksheets/sheet1.xml': sheet1,
+        'xl/worksheets/sheet2.xml': sheet2
+      };
+      // 最小 ZIP（store，不壓縮）
+      const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+      const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+      const parts = [], central = []; let offset = 0;
+      const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+      Object.keys(files).forEach(name => {
+        const nameB = enc.encode(name), data = enc.encode(files[name]), crc = crc32(data);
+        const lh = new Uint8Array([0x50, 0x4b, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nameB.length), 0, 0]);
+        parts.push(lh, nameB, data);
+        central.push(new Uint8Array([0x50, 0x4b, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nameB.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(offset)]), nameB);
+        offset += lh.length + nameB.length + data.length;
+      });
+      const cdSize = central.reduce((a, b) => a + b.length, 0), count = Object.keys(files).length;
+      const end = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(count), ...u16(count), ...u32(cdSize), ...u32(offset), 0, 0]);
+      const blob = new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      triggerDownload(blob, `個人健康檢驗日誌_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('已匯出 Excel（含「依日期」與「明細清單」兩個工作表）');
     }
 
     function restoreFromJSON(event) {
